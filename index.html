@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ama Tripkart - Online Vehicle Rental</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="/Logo_gemini-removebg-preview.png" alt="SUVE Logo" id="logo-img">
+            </a>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="cars.html">Ride</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </ul>
+            </nav>
+            <div class="header-action">
+                <a href="login.html" class="btn btn-dark">Login / Signup</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <div class="hero-bg-accent"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Making your<br>Journey Comfortable</h1>
+
+                    <div class="booking-form-wrapper">
+                        <form class="booking-form">
+                            <div class="form-group location-group">
+                                <input type="text" placeholder="Pick up address (Google Location)"
+                                    class="form-input location-input" id="pickup-input">
+                                <button type="button" class="live-location-btn" title="Choose Google Location"
+                                    onclick="document.getElementById('pickup-input').focus()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="form-group location-group">
+                                <input type="text" placeholder="Drop Off address (Google Location)"
+                                    class="form-input location-input" id="dropoff-input">
+                                <button type="button" class="live-location-btn" title="Choose Google Location"
+                                    onclick="document.getElementById('dropoff-input').focus()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input" id="trip-type">
+                                    <option value="one-way">One Way</option>
+                                    <option value="round-trip">Round Trip (Both Ways)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input" id="members">
+                                    <option value="" disabled selected>Members</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5+ People</option>
+                                </select>
+                            </div>
+                            <div class="form-group date-time-group">
+                                <span class="input-label">Pick up Date</span>
+                                <input type="date" class="form-input" style="flex: 2;">
+                            </div>
+                            <div class="form-group date-time-group">
+                                <span class="input-label">Pick up Time</span>
+                                <input type="time" class="form-input" style="flex: 2;">
+                            </div>
+                            <button type="button" class="btn btn-primary submit-btn">Reserve Now</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="hero-image-container">
+                    <img src="/pngwing.com (1).png" alt="Black SUV" class="hero-car-img">
+                    <div class="hero-badge">
+                        <span class="badge-number">+120</span>
+                        <span class="badge-text">cars <i class="arrow-right">→</i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Why Choose Us Section -->
+        <section class="why-choose-us-section">
+            <div class="fleet-bg-accent-1" style="left: -10%; top: -10%;"></div>
+            <div class="fleet-bg-accent-2" style="right: -10%; bottom: -10%;"></div>
+
+            <div class="container">
+                <div class="fleet-header"
+                    style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <p class="section-subtitle">Experience best-in-class service with our premium fleet and dedicated
+                        customer support, designed for your comfort and safety.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">🛡️</span>
+                        </div>
+                        <h3 class="feature-title">Premium Insurance</h3>
+                        <p class="feature-desc">Travel with peace of mind. All our rentals come with comprehensive
+                            insurance coverage for your safety.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">✨</span>
+                        </div>
+                        <h3 class="feature-title">Pristine Condition</h3>
+                        <p class="feature-desc">Every vehicle undergoes a rigorous cleaning and maintenance check before
+                            handing over the keys to you.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">📞</span>
+                        </div>
+                        <h3 class="feature-title">24/7 Support</h3>
+                        <p class="feature-desc">Our dedicated customer service team is available around the clock to
+                            assist you with any roadside emergencies.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">📍</span>
+                        </div>
+                        <h3 class="feature-title">Flexible Locations</h3>
+                        <p class="feature-desc">Pick up and drop off your rental vehicle at various convenient locations
+                            across the city effortlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo logo-light">
+                        <img src="/Logo_gemini-removebg-preview.png" alt="SUVE Logo" class="footer-logo-img">
+                        <span class="logo-text">SUVE</span>
+                    </a>
+                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated SUV
+                        fleet for your next vacation or road trip.</p>
+                </div>
+
+                <div class="footer-links link-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="login.html">Login / Signup</a></li>
+                        <li><a href="cars.html">Explore SUVs</a></li>
+                        <li><a href="#">Insurance Plans</a></li>
+                        <li><a href="#">Payment Methods</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links link-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cars.html">Our Fleet</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p class="footer-desc" style="margin-top: 0; margin-bottom: 20px; font-size: 0.9rem;">Subscribe to
+                        our newsletter for exclusive deals and updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address..." required>
+                        <button type="submit" class="newsletter-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 SUVE Rentals. All rights reserved.</p>
+                <div class="bottom-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Legal Notice</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Maps API (Placeholder for API Key) -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initGoogleLocation"
+        async defer></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

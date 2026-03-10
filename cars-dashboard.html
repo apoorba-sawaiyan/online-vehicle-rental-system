@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUVE - Cars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="/Logo_gemini-removebg-preview.png" alt="SUVE Logo" id="logo-img">
+            </a>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Home</a></li>
+                    <li><a href="cars-dashboard.html" class="active">Ride</a></li>
+                    <li><a href="about-dashboard.html">About Us</a></li>
+                    <li><a href="help-dashboard.html">Help</a></li>
+                </ul>
+            </nav>
+            <div class="header-action" style="display: flex; align-items: center; gap: 15px;">
+                <div class="account-dropdown">
+                    <button class="btn btn-dark account-btn">
+                        Account
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#">Profile Settings</a>
+                        <a href="order.html">My Bookings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="index.html" class="logout-link">Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section" style="padding: 120px 0 40px; min-height: auto;">
+            <div class="hero-bg-accent"></div>
+            <div class="container hero-container" style="justify-content: center;">
+                <div class="hero-content" style="max-width: 100%; width: 100%;">
+                    <div class="booking-form-wrapper" style="width: 100%; max-width: 1000px; margin: 0 auto;">
+                        <form class="booking-form" style="display: flex; flex-direction: column; gap: 15px;">
+
+                            <!-- Upper Part: Locations -->
+                            <div style="display: flex; gap: 15px; width: 100%;">
+                                <div class="form-group location-group" style="flex: 1;">
+                                    <input type="text" placeholder="Pick up address" class="form-input location-input"
+                                        id="pickup-input-cars">
+                                    <button type="button" class="live-location-btn" title="Choose Google Location"
+                                        onclick="document.getElementById('pickup-input-cars').focus()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="form-group location-group" style="flex: 1;">
+                                    <input type="text" placeholder="Drop Off address" class="form-input location-input"
+                                        id="dropoff-input-cars">
+                                    <button type="button" class="live-location-btn" title="Choose Google Location"
+                                        onclick="document.getElementById('dropoff-input-cars').focus()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lower Part: Details & Search -->
+                            <div
+                                style="display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 15px; width: 100%; align-items: flex-end;">
+                                <div class="form-group">
+                                    <label class="input-label"
+                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Trip
+                                        Type</label>
+                                    <select class="form-input" id="trip-type-cars" style="width: 100%;">
+                                        <option value="one-way">One Way</option>
+                                        <option value="round-trip">Round Trip</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="input-label"
+                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Members</label>
+                                    <select class="form-input" id="members-cars" style="width: 100%;">
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="5">5+ People</option>
+                                    </select>
+                                </div>
+                                <div class="form-group date-time-group">
+                                    <label class="input-label"
+                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Pick
+                                        Up Date</label>
+                                    <input type="date" class="form-input" style="width: 100%;">
+                                </div>
+                                <div class="form-group date-time-group">
+                                    <label class="input-label"
+                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Pick
+                                        Up Time</label>
+                                    <input type="time" class="form-input" style="width: 100%;">
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-primary submit-btn"
+                                        style="margin-top: 0; padding: 12px 30px; height: 44px; white-space: nowrap;">Search</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fleet-section" style="padding-top: 20px;">
+            <div class="fleet-bg-accent-1"></div>
+            <div class="fleet-bg-accent-2"></div>
+            <div class="fleet-bg-accent-3"></div>
+
+            <!-- Sketch Background Icons -->
+            <div class="sketch-icons-bg">
+                <!-- Location Pin -->
+                <svg class="sketch-icon s-icon-1" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <!-- Car -->
+                <svg class="sketch-icon s-icon-2" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
+                    </path>
+                    <circle cx="7" cy="17" r="2"></circle>
+                    <circle cx="17" cy="17" r="2"></circle>
+                </svg>
+                <!-- Mountain -->
+                <svg class="sketch-icon s-icon-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3l4 8 5-5 5 15H2L8 3z"></path>
+                </svg>
+                <!-- Bike -->
+                <svg class="sketch-icon s-icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                    <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                    <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+                </svg>
+                <!-- Road / Map -->
+                <svg class="sketch-icon s-icon-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                    <line x1="8" y1="2" x2="8" y2="18"></line>
+                    <line x1="16" y1="6" x2="16" y2="22"></line>
+                </svg>
+                <!-- Plane/Travel -->
+                <svg class="sketch-icon s-icon-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.3 2.6c-.2.4.1 1 .6 1.1l7.6 2.2-3.3 3.3-3.6-.9c-.4-.1-.8.2-1 .6l-1.2 2.4c-.2.4.1.9.5 1l5.5 1.4 1.4 5.5c.1.4.6.7 1 .5l2.4-1.2c.4-.2.7-.6.6-1l-.9-3.6 3.3-3.3 2.2 7.6c.1.5.7.8 1.1.6l2.6-1.3c.5-.2.8-.6.7-1.1z">
+                    </path>
+                </svg>
+                <!-- Extra Pin -->
+                <svg class="sketch-icon s-icon-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <!-- Extra Car -->
+                <svg class="sketch-icon s-icon-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
+                    </path>
+                    <circle cx="7" cy="17" r="2"></circle>
+                    <circle cx="17" cy="17" r="2"></circle>
+                </svg>
+                <!-- Compass / Map Pin 2 -->
+                <svg class="sketch-icon s-icon-9" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+                <!-- Globe / Connect -->
+                <svg class="sketch-icon s-icon-10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="fleet-grid">
+                    <!-- Car 1 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <span class="car-badge">Featured</span>
+                            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Range Rover Sport">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Range Rover Sport</h3>
+                            <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$180<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 2 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
+                            <img src="https://images.unsplash.com/photo-1620891515286-6ea4fa5e2af9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Cadillac Escalade">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Cadillac Escalade</h3>
+                            <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$210<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 3 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Jeep Grand Cherokee">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Jeep Grand Cherokee</h3>
+                            <p class="car-subtitle">Midsize SUV • Automatic • 5 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Hybrid</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$160<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 4 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <span class="car-badge">New</span>
+                            <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Ford Explorer">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Ford Explorer</h3>
+                            <p class="car-subtitle">Family SUV • Automatic • 7 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$155<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 5 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Audi Q7">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Audi Q7</h3>
+                            <p class="car-subtitle">Luxury SUV • Automatic • 7 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⚡</span> Electric</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$200<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 6 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <span class="car-badge">Featured</span>
+                            <img src="https://images.unsplash.com/photo-1606016159991-d17f65320c2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="BMW X5">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">BMW X5</h3>
+                            <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$190<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 7 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1503376750371-2edb9deeb78c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Mercedes GLS">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Mercedes GLS</h3>
+                            <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$220<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car 8 -->
+                    <div class="car-card">
+                        <div class="car-img-wrapper">
+                            <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
+                            <img src="https://images.unsplash.com/photo-1616885375494-1cdb73b50c41?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Porsche Cayenne">
+                        </div>
+                        <div class="car-details">
+                            <h3 class="car-title">Porsche Cayenne</h3>
+                            <p class="car-subtitle">Sport SUV • Automatic • 5 Seats</p>
+                            <div class="car-stats">
+                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
+                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
+                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                            </div>
+                            <div class="car-price-row">
+                                <p class="car-price">$250<span class="car-price-span">/day</span></p>
+                                <button class="btn btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo logo-light">
+                        <img src="/Logo_gemini-removebg-preview.png" alt="SUVE Logo" class="footer-logo-img">
+                        <span class="logo-text">SUVE</span>
+                    </a>
+                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated SUV
+                        fleet for your next vacation or road trip.</p>
+                </div>
+
+                <div class="footer-links link-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Account Settings</a></li>
+                        <li><a href="order.html">My Bookings</a></li>
+                        <li><a href="cars-dashboard.html">Explore SUVs</a></li>
+                        <li><a href="#">Payment Methods</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links link-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Home</a></li>
+                        <li><a href="about-dashboard.html">About Us</a></li>
+                        <li><a href="cars-dashboard.html">Our Fleet</a></li>
+                        <li><a href="help-dashboard.html">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p class="footer-desc" style="margin-top: 0; margin-bottom: 20px; font-size: 0.9rem;">Subscribe to
+                        our newsletter for exclusive deals and updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address..." required>
+                        <button type="submit" class="newsletter-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 SUVE Rentals. All rights reserved.</p>
+                <div class="bottom-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Legal Notice</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
