@@ -359,4 +359,26 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.removeItem('bookingData');
         }
     }
+
+    // Mobile Menu Toggle Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const navbar = document.querySelector('.navbar');
+
+    if (menuToggle && navbar) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navbar.classList.toggle('active');
+            document.body.style.overflow = navbar.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close menu when clicking links
+        const navLinks = navbar.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navbar.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+    }
 });

@@ -21,6 +21,11 @@
             <a href="index.html" class="logo">
                 <img src="/Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" id="logo-img">
             </a>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
             <nav class="navbar">
                 <ul class="nav-links">
                     <li><a href="dashboard.html">Home</a></li>
@@ -55,7 +60,7 @@
                         <form class="booking-form" style="display: flex; flex-direction: column; gap: 15px;">
 
                             <!-- Upper Part: Locations -->
-                            <div style="display: flex; gap: 15px; width: 100%;">
+                            <div class="booking-filter-row">
                                 <div class="form-group location-group" style="flex: 1;">
                                     <input type="text" placeholder="Pick up address" class="form-input location-input"
                                         id="pickup-input-cars">
@@ -85,8 +90,7 @@
                             </div>
 
                             <!-- Lower Part: Details & Search -->
-                            <div
-                                style="display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 15px; width: 100%; align-items: flex-end;">
+                            <div class="booking-filter-grid">
                                 <div class="form-group">
                                     <label class="input-label"
                                         style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Trip
