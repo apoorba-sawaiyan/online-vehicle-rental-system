@@ -1650,3 +1650,59 @@ main {
         width: 95%;
     }
 }
+
+/* Autocomplete Dropdown for Nominatim Search */
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    z-index: 2100;
+    max-height: 240px;
+    overflow-y: auto;
+    display: none;
+}
+
+.autocomplete-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background-color: var(--color-secondary);
+}
+
+.autocomplete-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.autocomplete-text {
+    font-size: 0.85rem;
+    color: var(--color-dark);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Custom Leaflet Marker */
+.custom-leaflet-marker {
+    background: none;
+    border: none;
+}

@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS (Free Map Library) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 
 <body>
@@ -515,23 +518,11 @@
         </div>
     </footer>
 
+    <!-- Leaflet JS (Free Map Library - No API Key Needed) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <!-- Custom JS -->
     <script src="script.js"></script>
-
-    <!-- Google Maps Callback Bridge -->
-    <script>
-        function initGoogleLocation() {
-            if (window.googleManager && window.googleManager.init) {
-                window.googleManager.init();
-            } else {
-                console.warn("Google Maps loaded, but manager not yet ready.");
-            }
-        }
-    </script>
-
-    <!-- Google Maps API (Replace YOUR_API_KEY with a valid billed API key) -->
-    <script
-        src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initGoogleLocation"></script>
 </body>
 
 </html>

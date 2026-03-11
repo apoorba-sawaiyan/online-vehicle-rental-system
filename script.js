@@ -1,29 +1,11 @@
 // Global variables for Map
-let map, marker, autocomplete, activeInputId;
+let map, marker, activeInputId;
 let recentLocations = JSON.parse(localStorage.getItem('recentLocations') || '[]');
+let searchTimeout = null;
 
-// --- Google Manager for Bridge Execution ---
-window.googleManager = {
-    init: function () {
-        console.log("Google Maps API loaded successfully.");
-        const pickupInput = document.getElementById('pickup-input');
-        const dropoffInput = document.getElementById('dropoff-input');
-
-        if (typeof google === 'object' && typeof google.maps === 'object' && google.maps.places) {
-            if (pickupInput) new google.maps.places.Autocomplete(pickupInput);
-            if (dropoffInput) new google.maps.places.Autocomplete(dropoffInput);
-        }
-    }
-};
-
-// --- Modal Functions ---
+// --- Leaflet Map Initialization (replaces Google Maps) ---
 
 function openLocationModal(inputId) {
-    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-        alert('CRITICAL: Google Maps API failed to load. This is usually due to an INVALID or UNBILLED API Key. Please replace "YOUR_API_KEY" with a real key from the Google Cloud Console.');
-        return;
-    }
-
     activeInputId = inputId;
     const modal = document.getElementById('location-modal');
     if (!modal) return;
@@ -35,6 +17,8 @@ function openLocationModal(inputId) {
     setTimeout(() => {
         if (!map) {
             initModalMap();
+        } else {
+            map.invalidateSize(); // Recalculate map size when modal re-opens
         }
     }, 100);
 
@@ -45,7 +29,7 @@ function openLocationModal(inputId) {
         const modalSearch = document.getElementById('modal-search');
         if (modalSearch) {
             modalSearch.value = targetInput.value;
-            handleSearch();
+            handleSearch(targetInput.value);
         }
     } else {
         tryGeolocation();
@@ -64,106 +48,172 @@ function initModalMap() {
     const mapElement = document.getElementById('map-element');
     if (!mapElement) return;
 
-    const defaultPos = { lat: 20.5937, lng: 78.9629 }; // India center
+    const defaultPos = [20.5937, 78.9629]; // India center
 
-    try {
-        map = new google.maps.Map(mapElement, {
-            center: defaultPos,
-            zoom: 12,
-            mapTypeControl: false,
-            streetViewControl: false,
-            fullscreenControl: false
-        });
+    // Create Leaflet map with OpenStreetMap tiles (free, no API key)
+    map = L.map(mapElement, {
+        center: defaultPos,
+        zoom: 12,
+        zoomControl: true
+    });
 
-        marker = new google.maps.Marker({
-            position: defaultPos,
-            map: map,
-            draggable: true,
-            animation: google.maps.Animation.DROP,
-            icon: {
-                path: google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,
-                scale: 6,
-                fillColor: "#1e9d92",
-                fillOpacity: 1,
-                strokeWeight: 2,
-                strokeColor: "#ffffff"
-            }
-        });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
 
-        // Autocomplete
-        const searchInput = document.getElementById('modal-search');
-        if (searchInput) {
-            autocomplete = new google.maps.places.Autocomplete(searchInput);
-            autocomplete.bindTo('bounds', map);
+    // Custom teal marker icon
+    const tealIcon = L.divIcon({
+        className: 'custom-leaflet-marker',
+        html: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="42" viewBox="0 0 32 42">
+            <path d="M16 0C7.16 0 0 7.16 0 16c0 12 16 26 16 26s16-14 16-26C32 7.16 24.84 0 16 0z" fill="#1e9d92" stroke="#fff" stroke-width="2"/>
+            <circle cx="16" cy="16" r="6" fill="#fff"/>
+        </svg>`,
+        iconSize: [32, 42],
+        iconAnchor: [16, 42],
+        popupAnchor: [0, -42]
+    });
 
-            autocomplete.addListener('place_changed', () => {
-                const place = autocomplete.getPlace();
-                if (!place.geometry) return;
+    marker = L.marker(defaultPos, {
+        icon: tealIcon,
+        draggable: true
+    }).addTo(map);
 
-                if (place.geometry.viewport) {
-                    map.fitBounds(place.geometry.viewport);
-                } else {
-                    map.setCenter(place.geometry.location);
-                    map.setZoom(17);
-                }
-                marker.setPosition(place.geometry.location);
-            });
-        }
+    // Marker drag listener
+    marker.on('dragend', function () {
+        const pos = marker.getLatLng();
+        reverseGeocode(pos.lat, pos.lng);
+    });
 
-        // Marker/Map listeners
-        marker.addListener('dragend', () => reverseGeocode(marker.getPosition()));
-        map.addListener('click', (e) => {
-            marker.setPosition(e.latLng);
-            reverseGeocode(e.latLng);
-        });
-
-    } catch (e) {
-        console.error("Map initialization failed. This is likely an API Key issue.", e);
-    }
+    // Map click listener
+    map.on('click', function (e) {
+        marker.setLatLng(e.latlng);
+        reverseGeocode(e.latlng.lat, e.latlng.lng);
+    });
 }
 
 function tryGeolocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                const pos = { lat: position.coords.latitude, lng: position.coords.longitude };
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
                 if (map) {
-                    map.setCenter(pos);
-                    map.setZoom(15);
+                    map.setView([lat, lng], 15);
                 }
-                if (marker) marker.setPosition(pos);
-                reverseGeocode(pos);
+                if (marker) marker.setLatLng([lat, lng]);
+                reverseGeocode(lat, lng);
             },
-            () => console.log("Geolocation failed")
+            () => console.log("Geolocation failed or denied by user.")
         );
     }
 }
 
-function handleSearch() {
+// --- Nominatim Geocoding (free, no API key) ---
+
+function handleSearch(query) {
     const searchInput = document.getElementById('modal-search');
-    if (!searchInput || !searchInput.value) return;
+    const searchText = query || (searchInput ? searchInput.value : '');
+    if (!searchText) return;
 
-    const geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ address: searchInput.value }, (results, status) => {
-        if (status === 'OK' && results[0]) {
-            if (map) {
-                map.setCenter(results[0].geometry.location);
-                map.setZoom(17);
+    // Nominatim forward geocode
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchText)}&limit=1`)
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.length > 0) {
+                const lat = parseFloat(data[0].lat);
+                const lng = parseFloat(data[0].lon);
+                if (map) map.setView([lat, lng], 17);
+                if (marker) marker.setLatLng([lat, lng]);
+                if (searchInput) searchInput.value = data[0].display_name;
             }
-            if (marker) marker.setPosition(results[0].geometry.location);
+        })
+        .catch(err => console.error("Nominatim search failed:", err));
+}
+
+function reverseGeocode(lat, lng) {
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.display_name) {
+                const modalSearch = document.getElementById('modal-search');
+                if (modalSearch) modalSearch.value = data.display_name;
+            }
+        })
+        .catch(err => console.error("Nominatim reverse geocode failed:", err));
+}
+
+// --- Autocomplete with Nominatim (debounced) ---
+
+function setupAutocomplete() {
+    const searchInput = document.getElementById('modal-search');
+    if (!searchInput) return;
+
+    // Create dropdown container
+    let dropdown = document.getElementById('autocomplete-dropdown');
+    if (!dropdown) {
+        dropdown = document.createElement('div');
+        dropdown.id = 'autocomplete-dropdown';
+        dropdown.className = 'autocomplete-dropdown';
+        searchInput.parentNode.style.position = 'relative';
+        searchInput.parentNode.appendChild(dropdown);
+    }
+
+    searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimeout);
+        const query = this.value.trim();
+        if (query.length < 3) {
+            dropdown.style.display = 'none';
+            return;
+        }
+
+        // Debounce: wait 400ms after user stops typing
+        searchTimeout = setTimeout(() => {
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&addressdetails=1`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data || data.length === 0) {
+                        dropdown.style.display = 'none';
+                        return;
+                    }
+
+                    dropdown.innerHTML = data.map((item, i) => `
+                        <div class="autocomplete-item" data-index="${i}" data-lat="${item.lat}" data-lon="${item.lon}" data-name="${item.display_name.replace(/"/g, '&quot;')}">
+                            <span class="autocomplete-icon">📍</span>
+                            <span class="autocomplete-text">${item.display_name}</span>
+                        </div>
+                    `).join('');
+                    dropdown.style.display = 'block';
+
+                    // Add click handlers
+                    dropdown.querySelectorAll('.autocomplete-item').forEach(item => {
+                        item.addEventListener('click', function () {
+                            const lat = parseFloat(this.dataset.lat);
+                            const lon = parseFloat(this.dataset.lon);
+                            const name = this.dataset.name;
+                            searchInput.value = name;
+                            if (map) map.setView([lat, lon], 17);
+                            if (marker) marker.setLatLng([lat, lon]);
+                            dropdown.style.display = 'none';
+                        });
+                    });
+                })
+                .catch(err => {
+                    console.error("Autocomplete fetch failed:", err);
+                    dropdown.style.display = 'none';
+                });
+        }, 400);
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.style.display = 'none';
         }
     });
 }
 
-function reverseGeocode(latLng) {
-    const geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ location: latLng }, (results, status) => {
-        if (status === 'OK' && results[0]) {
-            const modalSearch = document.getElementById('modal-search');
-            if (modalSearch) modalSearch.value = results[0].formatted_address;
-        }
-    });
-}
+// --- History & Confirmation ---
 
 function renderHistory() {
     const historyList = document.getElementById('location-history');
@@ -187,12 +237,10 @@ function renderHistory() {
 
 function selectFromHistory(index) {
     const loc = recentLocations[index];
-    const pos = { lat: loc.lat, lng: loc.lng };
     if (map) {
-        map.setCenter(pos);
-        map.setZoom(17);
+        map.setView([loc.lat, loc.lng], 17);
     }
-    if (marker) marker.setPosition(pos);
+    if (marker) marker.setLatLng([loc.lat, loc.lng]);
     const modalSearch = document.getElementById('modal-search');
     if (modalSearch) modalSearch.value = loc.address;
 }
@@ -206,15 +254,14 @@ function confirmLocation() {
         return;
     }
 
-    const pos = marker.getPosition();
+    const pos = marker.getLatLng();
     const targetInput = document.getElementById(activeInputId);
     if (targetInput) {
         targetInput.value = address;
-        // Trigger generic change event for other listeners
         targetInput.dispatchEvent(new Event('change'));
     }
 
-    saveToHistory(address, pos.lat(), pos.lng());
+    saveToHistory(address, pos.lat, pos.lng);
     closeLocationModal();
 }
 
@@ -244,9 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalSearch = document.getElementById('modal-search');
         if (modalSearch) {
             modalSearch.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') handleSearch();
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSearch();
+                }
             });
         }
+
+        // Setup Nominatim autocomplete
+        setupAutocomplete();
     }
 
     // Existing Booking Form Logic
@@ -307,5 +360,3 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
-
-
