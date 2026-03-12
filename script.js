@@ -57,10 +57,15 @@ function initModalMap() {
         zoomControl: true
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
+    // Modern Voyager Map Style (Cleaner for Uber look)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
     }).addTo(map);
+
+    // Add simulated vehicles to modal map as well
+    addVehiclesToMap(map);
 
     // Custom teal marker icon
     const tealIcon = L.divIcon({
@@ -140,7 +145,116 @@ function reverseGeocode(lat, lng) {
                 if (modalSearch) modalSearch.value = data.display_name;
             }
         })
-        .catch(err => console.error("Nominatim reverse geocode failed:", err));
+}
+
+// --- Listing Map (for Split View) ---
+
+let vehicleMarkers = [];
+let listingMap;
+
+function initListingMap() {
+    const listingMapElement = document.getElementById('listing-map');
+    if (!listingMapElement) return;
+
+    const defaultPos = [20.5937, 78.9629]; // India center
+
+    listingMap = L.map(listingMapElement, {
+        center: defaultPos,
+        zoom: 13,
+        zoomControl: false, // Cleaner look
+        scrollWheelZoom: false
+    });
+
+    // Modern Voyager Map Style
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+    }).addTo(listingMap);
+
+    addVehiclesToMap(listingMap);
+
+function addVehiclesToMap(targetMap) {
+    const createCarIcon = () => L.divIcon({
+        className: 'vehicle-marker-wrapper',
+        html: `<div class="vehicle-marker">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--color-dark)">
+                <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+            </svg>
+            <div class="marker-pulse"></div>
+        </div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+    });
+
+    const vehiclesData = [
+        { name: 'Range Rover Sport', type: 'Luxury', offset: [0.012, 0.008] },
+        { name: 'Cadillac Escalade', type: 'Premium', offset: [-0.008, -0.015] },
+        { name: 'Jeep Grand Cherokee', type: 'Comfort', offset: [0.015, -0.012] },
+        { name: 'Ford Explorer', type: 'Family', offset: [-0.01, 0.018] },
+        { name: 'Audi Q7', type: 'Luxury', offset: [0.005, 0.022] }
+    ];
+
+    const center = targetMap.getCenter();
+
+    vehiclesData.forEach(car => {
+        const initialPos = [center.lat + car.offset[0], center.lng + car.offset[1]];
+        const marker = L.marker(initialPos, { icon: createCarIcon() })
+            .addTo(targetMap)
+            .bindPopup(`<strong>${car.name}</strong><br>${car.type} • Active Now`);
+        
+        vehicleMarkers.push({
+            marker: marker,
+            lat: initialPos[0],
+            lng: initialPos[1]
+        });
+    });
+}
+
+    // Try to find user location and simulate movement around it
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((position) => {
+            const userPos = [position.coords.latitude, position.coords.longitude];
+            listingMap.setView(userPos, 14);
+            L.marker(userPos, { icon: userIcon })
+                .addTo(listingMap)
+                .bindPopup("<b>Your Current Location</b>")
+                .openPopup();
+            
+            // Re-distribute vehicles around user
+            vehicleMarkers.forEach((v, i) => {
+                const offsetLat = (Math.random() - 0.5) * 0.02;
+                const offsetLng = (Math.random() - 0.5) * 0.02;
+                v.lat = userPos[0] + offsetLat;
+                v.lng = userPos[1] + offsetLng;
+                v.marker.setLatLng([v.lat, v.lng]);
+            });
+        });
+    }
+
+    // Start Real-time Simulation Loop
+    animateVehicles();
+}
+
+function animateVehicles() {
+    setInterval(() => {
+        vehicleMarkers.forEach(v => {
+            // Small random movement
+            const moveLat = (Math.random() - 0.5) * 0.0002;
+            const moveLng = (Math.random() - 0.5) * 0.0002;
+            
+            v.lat += moveLat;
+            v.lng += moveLng;
+            
+            // Update rotation slightly
+            v.angle += (Math.random() - 0.5) * 10;
+            
+            v.marker.setLatLng([v.lat, v.lng]);
+            // Note: Leaflet markers don't have a direct setRotation, 
+            // but we can update the icon HTML if needed. 
+            // For a simpler effect, we just move them.
+        });
+    }, 3000); // Update every 3 seconds
 }
 
 // --- Autocomplete with Nominatim (debounced) ---
@@ -275,9 +389,19 @@ function saveToHistory(address, lat, lng) {
     }
 }
 
-// --- DOM Initialization ---
-
 document.addEventListener('DOMContentLoaded', () => {
+    // Sticky Header logic
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Initialize listing map if present
+    initListingMap();
     // Basic modal listeners
     const modal = document.getElementById('location-modal');
     if (modal) {

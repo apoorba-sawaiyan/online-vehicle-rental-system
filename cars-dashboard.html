@@ -18,8 +18,8 @@
     <!-- Header Section -->
     <header class="header">
         <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="/Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" id="logo-img">
+            <a href="dashboard.html" class="logo">
+                <img src="Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" id="logo-img">
             </a>
             <div class="menu-toggle" id="menu-toggle">
                 <span></span>
@@ -52,16 +52,15 @@
 
     <!-- Main Content -->
     <main>
-        <section class="hero-section" style="padding: 120px 0 40px; min-height: auto;">
+        <section class="hero-section" style="padding: 140px 0 60px; min-height: auto; margin-bottom: 0;">
             <div class="hero-bg-accent"></div>
             <div class="container hero-container" style="justify-content: center;">
                 <div class="hero-content" style="max-width: 100%; width: 100%;">
-                    <div class="booking-form-wrapper" style="width: 100%; max-width: 1000px; margin: 0 auto;">
-                        <form class="booking-form" style="display: flex; flex-direction: column; gap: 15px;">
-
+                    <div class="booking-form-wrapper">
+                        <form class="booking-form">
                             <!-- Upper Part: Locations -->
                             <div class="booking-filter-row">
-                                <div class="form-group location-group" style="flex: 1;">
+                                <div class="form-group location-group">
                                     <input type="text" placeholder="Pick up address" class="form-input location-input"
                                         id="pickup-input-cars">
                                     <button type="button" class="live-location-btn" title="Choose Google Location"
@@ -74,7 +73,7 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <div class="form-group location-group" style="flex: 1;">
+                                <div class="form-group location-group">
                                     <input type="text" placeholder="Drop Off address" class="form-input location-input"
                                         id="dropoff-input-cars">
                                     <button type="button" class="live-location-btn" title="Choose Google Location"
@@ -92,18 +91,15 @@
                             <!-- Lower Part: Details & Search -->
                             <div class="booking-filter-grid">
                                 <div class="form-group">
-                                    <label class="input-label"
-                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Trip
-                                        Type</label>
-                                    <select class="form-input" id="trip-type-cars" style="width: 100%;">
+                                    <label class="input-label">Trip Type</label>
+                                    <select class="form-input" id="trip-type-cars">
                                         <option value="one-way">One Way</option>
                                         <option value="round-trip">Round Trip</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="input-label"
-                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Members</label>
-                                    <select class="form-input" id="members-cars" style="width: 100%;">
+                                    <label class="input-label">Members</label>
+                                    <select class="form-input" id="members-cars">
                                         <option value="" disabled selected>Select</option>
                                         <option value="1">1 Person</option>
                                         <option value="2">2 People</option>
@@ -112,21 +108,22 @@
                                         <option value="5">5+ People</option>
                                     </select>
                                 </div>
-                                <div class="form-group date-time-group">
-                                    <label class="input-label"
-                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Pick
-                                        Up Date</label>
-                                    <input type="date" class="form-input" style="width: 100%;">
-                                </div>
-                                <div class="form-group date-time-group">
-                                    <label class="input-label"
-                                        style="display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; color: #555;">Pick
-                                        Up Time</label>
-                                    <input type="time" class="form-input" style="width: 100%;">
+                                <div class="form-group">
+                                    <label class="input-label">Pick Up Date</label>
+                                    <input type="date" class="form-input">
                                 </div>
                                 <div class="form-group">
-                                    <button type="button" class="btn btn-primary submit-btn"
-                                        style="margin-top: 0; padding: 12px 30px; height: 44px; white-space: nowrap;">Search</button>
+                                    <label class="input-label">Pick Up Time</label>
+                                    <input type="time" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-primary submit-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                        Search
+                                    </button>
                                 </div>
                             </div>
                         </form>
@@ -135,7 +132,7 @@
             </div>
         </section>
 
-        <section class="fleet-section" style="padding-top: 20px;">
+        <section class="fleet-section">
             <div class="fleet-bg-accent-1"></div>
             <div class="fleet-bg-accent-2"></div>
             <div class="fleet-bg-accent-3"></div>
@@ -215,176 +212,189 @@
                 </svg>
             </div>
             <div class="container">
-                <div class="fleet-grid">
-                    <!-- Car 1 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <span class="car-badge">Featured</span>
-                            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Range Rover Sport">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Range Rover Sport</h3>
-                            <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
+                <div class="split-view-container">
+                    <div class="left-column">
+                        <div class="fleet-grid">
+                            <!-- Car 1 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <span class="car-badge">Featured</span>
+                                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Range Rover Sport">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Range Rover Sport</h3>
+                                    <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>High performance Petrol engine</li>
+                                        <li>Smooth Automatic transmission</li>
+                                        <li>Dual-zone Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$180<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$180<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
+
+                            <!-- Car 2 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
+                                    <img src="https://images.unsplash.com/photo-1620891515286-6ea4fa5e2af9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Cadillac Escalade">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Cadillac Escalade</h3>
+                                    <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Premium Petrol powertrain</li>
+                                        <li>Advanced Automatic shifting</li>
+                                        <li>Luxury Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$210<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 3 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Jeep Grand Cherokee">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Jeep Grand Cherokee</h3>
+                                    <p class="car-subtitle">Midsize SUV • Automatic • 5 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Eco-friendly Hybrid engine</li>
+                                        <li>Responsive Automatic system</li>
+                                        <li>Efficient Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$160<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 4 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <span class="car-badge">New</span>
+                                    <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Ford Explorer">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Ford Explorer</h3>
+                                    <p class="car-subtitle">Family SUV • Automatic • 7 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Robust Petrol engine</li>
+                                        <li>Reliable Automatic transmission</li>
+                                        <li>Full cabin Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$155<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 5 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Audi Q7">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Audi Q7</h3>
+                                    <p class="car-subtitle">Luxury SUV • Automatic • 7 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Pure Electric zero-emission drive</li>
+                                        <li>Smart Automatic technology</li>
+                                        <li>Precision Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$200<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 6 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <span class="car-badge">Featured</span>
+                                    <img src="https://images.unsplash.com/photo-1606016159991-d17f65320c2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="BMW X5">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">BMW X5</h3>
+                                    <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Dynamic Petrol performance</li>
+                                        <li>Precision Automatic gearbox</li>
+                                        <li>Signature Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$190<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 7 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1503376750371-2edb9deeb78c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Mercedes GLS">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Mercedes GLS</h3>
+                                    <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Refined Petrol engine efficiency</li>
+                                        <li>Seamless Automatic transmission</li>
+                                        <li>Multi-zone Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$220<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Car 8 -->
+                            <div class="car-card">
+                                <div class="car-img-wrapper">
+                                    <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
+                                    <img src="https://images.unsplash.com/photo-1616885375494-1cdb73b50c41?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                        alt="Porsche Cayenne">
+                                </div>
+                                <div class="car-details">
+                                    <h3 class="car-title">Porsche Cayenne</h3>
+                                    <p class="car-subtitle">Sport SUV • Automatic • 5 Seats</p>
+                                    <ul class="car-stats-list">
+                                        <li>Sport-tuned Petrol engine</li>
+                                        <li>Rapid Automatic shifting</li>
+                                        <li>High-output Climate Control (A/C)</li>
+                                    </ul>
+                                    <div class="car-price-row">
+                                        <p class="car-price">$250<span class="car-price-span">/day</span></p>
+                                        <button class="btn btn-primary">Book Now</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Car 2 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
-                            <img src="https://images.unsplash.com/photo-1620891515286-6ea4fa5e2af9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Cadillac Escalade">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Cadillac Escalade</h3>
-                            <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$210<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 3 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Jeep Grand Cherokee">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Jeep Grand Cherokee</h3>
-                            <p class="car-subtitle">Midsize SUV • Automatic • 5 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Hybrid</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$160<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 4 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <span class="car-badge">New</span>
-                            <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Ford Explorer">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Ford Explorer</h3>
-                            <p class="car-subtitle">Family SUV • Automatic • 7 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$155<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 5 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Audi Q7">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Audi Q7</h3>
-                            <p class="car-subtitle">Luxury SUV • Automatic • 7 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⚡</span> Electric</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$200<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 6 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <span class="car-badge">Featured</span>
-                            <img src="https://images.unsplash.com/photo-1606016159991-d17f65320c2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="BMW X5">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">BMW X5</h3>
-                            <p class="car-subtitle">Luxury SUV • Automatic • 5 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$190<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 7 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1503376750371-2edb9deeb78c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Mercedes GLS">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Mercedes GLS</h3>
-                            <p class="car-subtitle">Premium SUV • Automatic • 7 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$220<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Car 8 -->
-                    <div class="car-card">
-                        <div class="car-img-wrapper">
-                            <span class="car-badge" style="background-color: var(--color-dark);">Popular</span>
-                            <img src="https://images.unsplash.com/photo-1616885375494-1cdb73b50c41?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Porsche Cayenne">
-                        </div>
-                        <div class="car-details">
-                            <h3 class="car-title">Porsche Cayenne</h3>
-                            <p class="car-subtitle">Sport SUV • Automatic • 5 Seats</p>
-                            <div class="car-stats">
-                                <div class="stat"><span class="icon">⛽</span> Petrol</div>
-                                <div class="stat"><span class="icon">⚙️</span> Auto</div>
-                                <div class="stat"><span class="icon">❄️</span> A/C</div>
-                            </div>
-                            <div class="car-price-row">
-                                <p class="car-price">$250<span class="car-price-span">/day</span></p>
-                                <button class="btn btn-primary">Book Now</button>
+                    <div class="right-column">
+                        <div class="map-wrapper" style="position: relative; height: 100%;">
+                            <div id="listing-map"></div>
+                            <div class="map-status-badge">
+                                <span class="pulse-dot"></span>
+                                Live: 5 vehicles active
                             </div>
                         </div>
                     </div>
@@ -438,10 +448,12 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo logo-light">
-                        <img src="/Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" class="footer-logo-img">
+                    <a href="dashboard.html" class="logo logo-light">
+                        <img src="Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" class="footer-logo-img">
                     </a>
-                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road trip is nothing short of extraordinary.</p>
+                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated
+                        vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road
+                        trip is nothing short of extraordinary.</p>
                 </div>
 
                 <div class="footer-links link-col">
