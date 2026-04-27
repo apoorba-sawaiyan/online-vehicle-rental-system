@@ -58,47 +58,53 @@
                 <div class="hero-content">
                     <div class="booking-form-wrapper">
                         <form class="booking-form">
-                            <!-- Upper Part: Locations -->
+                            <!-- Row 1: Location Inputs -->
                             <div class="booking-filter-row">
-                                <div class="form-group location-group">
-                                    <input type="text" placeholder="Pick up address" class="form-input location-input"
-                                        id="pickup-input-cars">
-                                    <button type="button" class="live-location-btn" title="Choose Google Location"
-                                        onclick="openLocationModal('pickup-input-cars')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                            <circle cx="12" cy="10" r="3"></circle>
-                                        </svg>
-                                    </button>
+                                <div class="form-group">
+                                    <label class="input-label" for="pickup-input-cars">Pick Up Location</label>
+                                    <div class="location-group">
+                                        <input type="text" placeholder="Enter pick up address"
+                                            class="form-input location-input" id="pickup-input-cars">
+                                        <button type="button" class="live-location-btn" title="Pick on map"
+                                            onclick="openLocationModal('pickup-input-cars')">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="form-group location-group">
-                                    <input type="text" placeholder="Drop Off address" class="form-input location-input"
-                                        id="dropoff-input-cars">
-                                    <button type="button" class="live-location-btn" title="Choose Google Location"
-                                        onclick="openLocationModal('dropoff-input-cars')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                            <circle cx="12" cy="10" r="3"></circle>
-                                        </svg>
-                                    </button>
+                                <div class="form-group">
+                                    <label class="input-label" for="dropoff-input-cars">Drop Off Location</label>
+                                    <div class="location-group">
+                                        <input type="text" placeholder="Enter drop off address"
+                                            class="form-input location-input" id="dropoff-input-cars">
+                                        <button type="button" class="live-location-btn" title="Pick on map"
+                                            onclick="openLocationModal('dropoff-input-cars')">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Lower Part: Details & Search -->
+                            <!-- Row 2: Details + Search -->
                             <div class="booking-filter-grid">
                                 <div class="form-group">
-                                    <label class="input-label">Trip Type</label>
+                                    <label class="input-label" for="trip-type-cars">Trip Type</label>
                                     <select class="form-input" id="trip-type-cars">
                                         <option value="one-way">One Way</option>
                                         <option value="round-trip">Round Trip</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="input-label">Members</label>
+                                    <label class="input-label" for="members-cars">Members</label>
                                     <select class="form-input" id="members-cars">
                                         <option value="" disabled selected>Select</option>
                                         <option value="1">1 Person</option>
@@ -117,7 +123,8 @@
                                     <input type="time" class="form-input">
                                 </div>
                                 <div class="form-group">
-                                    <button type="button" class="btn btn-primary submit-btn">
+                                    <label class="input-label" style="visibility: hidden;" aria-hidden="true">Search</label>
+                                    <button type="button" class="btn btn-primary submit-btn" id="search-btn-cars">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                                             stroke-linecap="round" stroke-linejoin="round"
@@ -235,7 +242,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$180<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -257,7 +264,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$210<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -278,7 +285,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$160<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -300,7 +307,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$155<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -321,7 +328,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$200<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -343,7 +350,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$190<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -364,7 +371,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$220<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
@@ -386,7 +393,7 @@
                                     </ul>
                                     <div class="car-price-row">
                                         <p class="car-price">$250<span class="car-price-span">/day</span></p>
-                                        <button class="btn btn-primary">Book Now</button>
+                                        <button class="btn btn-primary" onclick="window.location.href='book-car-dashboard.html'">Book Now</button>
                                     </div>
                                 </div>
                             </div>
