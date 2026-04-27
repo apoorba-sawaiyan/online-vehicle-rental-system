@@ -174,42 +174,42 @@ function initListingMap() {
 
     addVehiclesToMap(listingMap);
 
-function addVehiclesToMap(targetMap) {
-    const createCarIcon = () => L.divIcon({
-        className: 'vehicle-marker-wrapper',
-        html: `<div class="vehicle-marker">
+    function addVehiclesToMap(targetMap) {
+        const createCarIcon = () => L.divIcon({
+            className: 'vehicle-marker-wrapper',
+            html: `<div class="vehicle-marker">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--color-dark)">
                 <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
             </svg>
             <div class="marker-pulse"></div>
         </div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12]
-    });
-
-    const vehiclesData = [
-        { name: 'Range Rover Sport', type: 'Luxury', offset: [0.012, 0.008] },
-        { name: 'Cadillac Escalade', type: 'Premium', offset: [-0.008, -0.015] },
-        { name: 'Jeep Grand Cherokee', type: 'Comfort', offset: [0.015, -0.012] },
-        { name: 'Ford Explorer', type: 'Family', offset: [-0.01, 0.018] },
-        { name: 'Audi Q7', type: 'Luxury', offset: [0.005, 0.022] }
-    ];
-
-    const center = targetMap.getCenter();
-
-    vehiclesData.forEach(car => {
-        const initialPos = [center.lat + car.offset[0], center.lng + car.offset[1]];
-        const marker = L.marker(initialPos, { icon: createCarIcon() })
-            .addTo(targetMap)
-            .bindPopup(`<strong>${car.name}</strong><br>${car.type} • Active Now`);
-        
-        vehicleMarkers.push({
-            marker: marker,
-            lat: initialPos[0],
-            lng: initialPos[1]
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
         });
-    });
-}
+
+        const vehiclesData = [
+            { name: 'Range Rover Sport', type: 'Luxury', offset: [0.012, 0.008] },
+            { name: 'Cadillac Escalade', type: 'Premium', offset: [-0.008, -0.015] },
+            { name: 'Jeep Grand Cherokee', type: 'Comfort', offset: [0.015, -0.012] },
+            { name: 'Ford Explorer', type: 'Family', offset: [-0.01, 0.018] },
+            { name: 'Audi Q7', type: 'Luxury', offset: [0.005, 0.022] }
+        ];
+
+        const center = targetMap.getCenter();
+
+        vehiclesData.forEach(car => {
+            const initialPos = [center.lat + car.offset[0], center.lng + car.offset[1]];
+            const marker = L.marker(initialPos, { icon: createCarIcon() })
+                .addTo(targetMap)
+                .bindPopup(`<strong>${car.name}</strong><br>${car.type} • Active Now`);
+
+            vehicleMarkers.push({
+                marker: marker,
+                lat: initialPos[0],
+                lng: initialPos[1]
+            });
+        });
+    }
 
     // Try to find user location and simulate movement around it
     if (navigator.geolocation) {
@@ -220,7 +220,7 @@ function addVehiclesToMap(targetMap) {
                 .addTo(listingMap)
                 .bindPopup("<b>Your Current Location</b>")
                 .openPopup();
-            
+
             // Re-distribute vehicles around user
             vehicleMarkers.forEach((v, i) => {
                 const offsetLat = (Math.random() - 0.5) * 0.02;
@@ -242,13 +242,13 @@ function animateVehicles() {
             // Small random movement
             const moveLat = (Math.random() - 0.5) * 0.0002;
             const moveLng = (Math.random() - 0.5) * 0.0002;
-            
+
             v.lat += moveLat;
             v.lng += moveLng;
-            
+
             // Update rotation slightly
             v.angle += (Math.random() - 0.5) * 10;
-            
+
             v.marker.setLatLng([v.lat, v.lng]);
             // Note: Leaflet markers don't have a direct setRotation, 
             // but we can update the icon HTML if needed. 
