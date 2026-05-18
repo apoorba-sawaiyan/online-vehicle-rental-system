@@ -1,27 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="en">
+<style>
+    #logo-img {
+        height: 120px;
+        /* adjust as needed */
+        width: auto;
+        /* keeps aspect ratio */
+    }
+</style>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Ama Tripkart - About Us</title>
-
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link href="style.css" rel="stylesheet" />
 </head>
 
 <body>
-
     <!-- Header Section -->
     <header class="header">
         <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="/Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" id="logo-img">
+            <a class="logo" href="index.html">
+                <img alt="Ama Tripkart Logo" id="logo-img" src="/logo_6.png" style="height: 120px" ; />
             </a>
             <div class="menu-toggle" id="menu-toggle">
                 <span></span>
@@ -30,9 +37,9 @@
             </div>
             <nav class="navbar">
                 <ul class="nav-links">
-                    <li><a href="dashboard.html">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="cars-dashboard.html">Ride</a></li>
-                    <li><a href="about-dashboard.html" class="active">About Us</a></li>
+                    <li><a class="active" href="about-dashboard.html">About Us</a></li>
                     <li><a href="help-dashboard.html">Help</a></li>
                 </ul>
             </nav>
@@ -45,24 +52,21 @@
                         <a href="profile-settings.html">Profile Settings</a>
                         <a href="order.html">My Bookings</a>
                         <div class="dropdown-divider"></div>
-                        <a href="index.html" class="logout-link">Sign Out</a>
+                        <a class="logout-link" href="index.html">Sign Out</a>
                     </div>
                 </div>
             </div>
         </div>
     </header>
-
     <!-- Main Content -->
     <main>
         <div class="page-header">
             <h1 class="page-title">About Us</h1>
         </div>
-
         <!-- Why Choose Us Section -->
         <section class="why-choose-us-section">
             <div class="fleet-bg-accent-1" style="left: -10%; top: -10%;"></div>
             <div class="fleet-bg-accent-2" style="right: -10%; bottom: -10%;"></div>
-
             <div class="container">
                 <div class="fleet-header"
                     style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
@@ -70,7 +74,6 @@
                     <p class="section-subtitle">Experience best-in-class service with our premium fleet and dedicated
                         customer support, designed for your comfort and safety.</p>
                 </div>
-
                 <div class="features-grid">
                     <!-- Feature 1 -->
                     <div class="feature-card">
@@ -81,7 +84,6 @@
                         <p class="feature-desc">Travel with peace of mind. All our rentals come with comprehensive
                             insurance coverage for your safety.</p>
                     </div>
-
                     <!-- Feature 2 -->
                     <div class="feature-card">
                         <div class="feature-icon-wrapper">
@@ -91,7 +93,6 @@
                         <p class="feature-desc">Every vehicle undergoes a rigorous cleaning and maintenance check before
                             handing over the keys to you.</p>
                     </div>
-
                     <!-- Feature 3 -->
                     <div class="feature-card">
                         <div class="feature-icon-wrapper">
@@ -101,7 +102,6 @@
                         <p class="feature-desc">Our dedicated customer service team is available around the clock to
                             assist you with any roadside emergencies.</p>
                     </div>
-
                     <!-- Feature 4 -->
                     <div class="feature-card">
                         <div class="feature-icon-wrapper">
@@ -114,21 +114,17 @@
                 </div>
             </div>
         </section>
-
         <!-- Modern Who We Are Section -->
         <section class="container" style="padding: 120px 0;">
             <div style="display: flex; flex-wrap: wrap; gap: 80px; align-items: center;">
-
                 <!-- Text Content Column -->
                 <div class="about-text-content" style="flex: 1.1; min-width: 320px;">
                     <span
                         style="display: inline-block; padding: 6px 16px; background: rgba(30, 157, 146, 0.1); color: var(--color-primary); border-radius: 30px; font-weight: 600; font-size: 0.85rem; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase;">Our
                         Story</span>
-
                     <h2 class="section-title"
                         style="margin-bottom: 25px; text-align: left; font-size: 2.5rem; line-height: 1.2;">Who We Are
                     </h2>
-
                     <p
                         style="font-size: 1.15rem; color: #4b5563; line-height: 1.8; margin-bottom: 20px; font-weight: 400;">
                         Ama Tripkart is your premium partner for comfortable and luxurious vehicle rentals. We
@@ -136,7 +132,6 @@
                         whether you're embarking on a family vacation, a cross-country road trip, or a crucial business
                         journey, the right vehicle makes all the difference.
                     </p>
-
                     <p style="font-size: 1.15rem; color: #6b7280; line-height: 1.8; margin-bottom: 40px;">
                         Our fleet is meticulously curated to provide customers with a diverse range of top-tier
                         Vehicles. We
@@ -144,7 +139,6 @@
                         focus
                         on the road ahead and the memories you'll create.
                     </p>
-
                     <!-- Key Stats/Highlights -->
                     <div style="display: flex; gap: 30px; border-top: 1px solid #e5e7eb; padding-top: 30px;">
                         <div>
@@ -166,7 +160,6 @@
                         </div>
                     </div>
                 </div>
-
                 <!-- Map Decoration Column -->
                 <div style="flex: 0.9; min-width: 350px; position: relative; padding: 20px;">
                     <!-- Decorative Background Blobs -->
@@ -176,15 +169,13 @@
                     <div
                         style="position: absolute; bottom: -40px; left: -40px; width: 180px; height: 180px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent); border-radius: 50%; z-index: -1;">
                     </div>
-
                     <div
                         style="position: relative; height: 500px; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.15); border: 2px solid #fff;">
-                        <iframe
+                        <iframe allowfullscreen="" height="100%" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            style="border:0;" width="100%"></iframe>
                     </div>
-
                     <!-- Small Float Info Card -->
                     <div
                         style="position: absolute; bottom: 40px; left: -20px; background: #fff; padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; gap: 12px; z-index: 2;">
@@ -195,7 +186,6 @@
                     </div>
                 </div>
             </div>
-
             <style>
                 @keyframes pulse-dashboard {
                     0% {
@@ -214,7 +204,6 @@
                     }
                 }
             </style>
-
             <!-- Brand Logo Section (Consolidated) -->
             <div style="margin-top: 120px; padding-top: 60px; border-top: 1px solid #f3f4f6; text-align: center;">
                 <p
@@ -233,18 +222,18 @@
             </div>
         </section>
     </main>
-
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo logo-light">
-                        <img src="/Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" class="footer-logo-img">
+                    <a class="logo logo-light" href="index.html">
+                        <img alt="Ama Tripkart Logo" class="footer-logo-img" src="/logo_6.png" />
                     </a>
-                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road trip is nothing short of extraordinary.</p>
+                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated
+                        vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road
+                        trip is nothing short of extraordinary.</p>
                 </div>
-
                 <div class="footer-links link-col">
                     <h4>Quick Links</h4>
                     <ul>
@@ -254,34 +243,31 @@
                         <li><a href="#">Payment Methods</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-links link-col">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="dashboard.html">Home</a></li>
+                        <li><a href="index.html">Home</a></li>
                         <li><a href="about-dashboard.html">About Us</a></li>
                         <li><a href="cars-dashboard.html">Our Fleet</a></li>
                         <li><a href="help-dashboard.html">Help Center</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-newsletter">
                     <h4>Stay Updated</h4>
                     <p class="footer-desc" style="margin-top: 0; margin-bottom: 20px; font-size: 0.9rem;">Subscribe to
                         our newsletter for exclusive deals and updates.</p>
                     <form class="newsletter-form">
-                        <input type="email" placeholder="Enter your email address..." required>
-                        <button type="submit" class="newsletter-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <input placeholder="Enter your email address..." required="" type="email" />
+                        <button class="newsletter-btn" type="submit">
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="5" x2="19" y1="12" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </button>
                     </form>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <p class="copyright">© 2026 Ama Tripkart Rentals. All rights reserved.</p>
                 <div class="bottom-links">
@@ -291,30 +277,30 @@
                     <a href="#">Accessibility</a>
                 </div>
                 <div class="footer-social">
-                    <a href="#" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24">
+                    <a aria-label="Facebook" href="#">
+                        <svg viewbox="0 0 24 24">
                             <path d="M18 2h-3a5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                         </svg>
                     </a>
-                    <a href="#" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24">
+                    <a aria-label="Twitter" href="#">
+                        <svg viewbox="0 0 24 24">
                             <path
                                 d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
                             </path>
                         </svg>
                     </a>
-                    <a href="#" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <a aria-label="Instagram" href="#">
+                        <svg viewbox="0 0 24 24">
+                            <rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
                         </svg>
                     </a>
-                    <a href="#" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24">
+                    <a aria-label="LinkedIn" href="#">
+                        <svg viewbox="0 0 24 24">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
                             </path>
-                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <rect height="12" width="4" x="2" y="9"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
                     </a>
@@ -322,7 +308,6 @@
             </div>
         </div>
     </footer>
-
     <!-- Custom JS -->
     <script src="script.js"></script>
 </body>

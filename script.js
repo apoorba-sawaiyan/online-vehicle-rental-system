@@ -390,6 +390,7 @@ function saveToHistory(address, lat, lng) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const isCarsDashboard = window.location.pathname.includes('cars-dashboard');
     // Sticky Header logic
     const header = document.querySelector('.header');
     window.addEventListener('scroll', () => {
@@ -425,38 +426,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Setup Nominatim autocomplete
         setupAutocomplete();
     }
-
-    // Existing Booking Form Logic
-    const reserveBtns = document.querySelectorAll('.submit-btn');
-    reserveBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const form = btn.closest('.booking-form');
-            if (!form) return;
-
-            const isCarsDashboard = form.querySelector('#pickup-input-cars') !== null;
-            if (!isCarsDashboard) {
-                e.preventDefault();
-                const pickup = form.querySelector('#pickup-input')?.value || '';
-                const dropoff = form.querySelector('#dropoff-input')?.value || '';
-                const tripType = form.querySelector('#trip-type')?.value || '';
-                const members = form.querySelector('#members')?.value || '';
-                const date = form.querySelector('input[type="date"]')?.value || '';
-                const time = form.querySelector('input[type="time"]')?.value || '';
-
-                if (!pickup || !dropoff || !members || !date || !time) {
-                    alert('Please fill in all details before reserving.');
-                    return;
-                }
-
-                localStorage.setItem('bookingData', JSON.stringify({ pickup, dropoff, tripType, members, date, time }));
-                const loginLink = document.querySelector('.header-action a[href="login.html"]');
-                window.location.href = loginLink ? 'login.html' : 'cars-dashboard.html';
-            } else {
-                e.preventDefault();
-                alert('Searching cars for your route...');
-            }
-        });
-    });
 
     // Auto-fill logic
     const pickupCars = document.getElementById('pickup-input-cars');
@@ -505,4 +474,75 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+    // ===== Auth UI: Show user name or Login button =====
+    function updateAuthUI() {
+        const userName = localStorage.getItem('user_name');
+        const userId = localStorage.getItem('user_id');
+
+        // Find the header action div on any page
+        const headerAction = document.querySelector('.header-action');
+        if (!headerAction) return;
+
+        if (userName && userId) {
+            // User is logged in — show their name + dropdown
+            headerAction.innerHTML = `
+            <div class="account-dropdown">
+                <button class="btn btn-dark account-btn">
+                    👤 ${userName}
+                </button>
+                <div class="dropdown-menu">
+                    <a href="profile-settings.html">Profile Settings</a>
+                    <a href="order.html">My Bookings</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="logout-link" onclick="signOut()">Sign Out</a>
+                </div>
+            </div>`;
+        } else {
+            // Not logged in — show Login/Signup button
+            headerAction.innerHTML = `
+            <a class="btn btn-dark" href="login.html">Login / Signup</a>`;
+        }
+    }
+
+
+    // Run on every page load
+    updateAuthUI();
 });
+function signOut() {
+    localStorage.removeItem('user_id');
+    localStorage.removeItem('user_name');
+    localStorage.removeItem('user_email');
+    localStorage.removeItem('user_role');
+    window.location.href = 'login.html';
+}
+
+
+
+async function handleSearch() {
+    const pickup = document.getElementById('pickup-input-cars').value;
+    const dropoff = document.getElementById('dropoff-input-cars').value;
+    const tripType = document.getElementById('trip-type-cars').value;
+    const members = document.getElementById('members-cars').value;
+    const date = document.querySelector('.booking-form input[type="date"]').value;
+    const time = document.querySelector('.booking-form input[type="time"]').value;
+
+    if (!pickup || !dropoff || !members || !date || !time) {
+        showToast('Please fill in all details before searching.', 'error');
+        return;
+    }
+
+    // Save for later
+    // Save for checkout page
+    localStorage.setItem('bookingData', JSON.stringify({
+        pickup, dropoff, tripType, members, date, time
+    }));
+    localStorage.setItem('booking_pickup', pickup);
+    localStorage.setItem('booking_dropoff', dropoff);
+    localStorage.setItem('booking_triptype', tripType);
+    localStorage.setItem('booking_members', members);
+    localStorage.setItem('booking_date', date);
+    localStorage.setItem('booking_time', time);
+};
+
+
+

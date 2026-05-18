@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ama Tripkart - Cars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    /* ── Loading & Empty States ── */
+    .loading-state,
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+      color: #6b7280;
+      gap: 16px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #e5e7eb;
+      border-top-color: #1e9d92;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-state p,
+    .empty-state p {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .empty-state svg {
+      opacity: 0.35;
+    }
+
+    /* ── Toast Notification ── */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: white;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast.success {
+      background: #1e9d92;
+    }
+
+    #toast.error {
+      background: #e74c3c;
+    }
+
+    #toast.info {
+      background: #3b82f6;
+    }
+
+    /* ── Book Button Loading State ── */
+    .btn-booking {
+      position: relative;
+      min-width: 110px;
+    }
+
+    .btn-booking.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .btn-booking.loading::after {
+      content: '';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* ── Car Price in INR ── */
+    .car-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e9d92;
+    }
+
+    .car-price-span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    /* ── Fuel / Transmission badge chips ── */
+    .car-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #f0faf9;
+      color: #1e9d92;
+      border: 1px solid #b2e5e2;
+    }
+
+    .chip.dark {
+      background: #f3f4f6;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+
+    /* ── Location tag under car title ── */
+    .car-location {
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .car-location svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Search result count ── */
+    #result-count {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="dashboard.html" class="logo">
+        <img src="Gemini_Generated_Image_turj6uturj6uturj (1).png" alt="Ama Tripkart Logo" id="logo-img">
+      </a>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Home</a></li>
+          <li><a href="cars-dashboard.html" class="active">Ride</a></li>
+          <li><a href="about-dashboard.html">About Us</a></li>
+          <li><a href="help-dashboard.html">Help</a></li>
+        </ul>
+      </nav>
+      <div class="header-action" style="display:flex;align-items:center;gap:15px;">
+        <div class="account-dropdown">
+          <button class="btn btn-dark account-btn">Account</button>
+          <div class="dropdown-menu">
+            <a href="profile-settings.html">Profile Settings</a>
+            <a href="order.html">My Bookings</a>
+            <div class="dropdown-divider"></div>
+            <a href="index.html" class="logout-link">Sign Out</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Search / Filter Form -->
+    <section class="hero-section">
+      <div class="hero-bg-accent"></div>
+      <div class="container hero-container" style="justify-content:center;">
+        <div class="hero-content" style="max-width:1050px;flex:none;width:100%;">
+          <div class="booking-form-wrapper" style="margin:0 auto;width:100%;">
+            <form class="booking-form" onsubmit="return false;">
+              <!-- Row 1: Locations -->
+              <div class="booking-filter-row">
+                <div class="form-group">
+                  <label class="input-label" for="pickup-input-cars">Pick Up Location</label>
+                  <div class="location-group">
+                    <input type="text" placeholder="Enter pick up address" class="form-input location-input"
+                      id="pickup-input-cars">
+                    <button type="button" class="live-location-btn" title="Pick on map"
+                      onclick="openLocationModal('pickup-input-cars')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="input-label" for="dropoff-input-cars">Drop Off Location</label>
+                  <div class="location-group">
+                    <input type="text" placeholder="Enter drop off address" class="form-input location-input"
+                      id="dropoff-input-cars">
+                    <button type="button" class="live-location-btn" title="Pick on map"
+                      onclick="openLocationModal('dropoff-input-cars')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Details + Search -->
+              <div class="booking-filter-grid">
+                <div class="form-group">
+                  <label class="input-label" for="trip-type-cars">Trip Type</label>
+                  <select class="form-input" id="trip-type-cars">
+                    <option value="one-way">One Way</option>
+                    <option value="round-trip">Round Trip</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="input-label" for="members-cars">Members</label>
+                  <select class="form-input" id="members-cars">
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">1 Person</option>
+                    <option value="2">2 People</option>
+                    <option value="3">3 People</option>
+                    <option value="4">4 People</option>
+                    <option value="5">5+ People</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Pick Up Date</label>
+                  <input type="date" class="form-input" id="pickup-date-cars">
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Pick Up Time</label>
+                  <input type="time" class="form-input" id="pickup-time-cars">
+                </div>
+                <div class="form-group">
+                  <label class="input-label" style="visibility:hidden;" aria-hidden="true">Search</label>
+                  <button type="button" class="btn btn-primary submit-btn" id="search-btn-cars">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                      style="margin-right:8px;vertical-align:middle;">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Search
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cars + Map Section -->
+    <section class="fleet-section">
+      <div class="fleet-bg-accent-1"></div>
+      <div class="fleet-bg-accent-2"></div>
+      <div class="fleet-bg-accent-3"></div>
+
+      <!-- Sketch Background Icons (kept from original) -->
+      <div class="sketch-icons-bg">
+        <svg class="sketch-icon s-icon-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <svg class="sketch-icon s-icon-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
+          </path>
+          <circle cx="7" cy="17" r="2"></circle>
+          <circle cx="17" cy="17" r="2"></circle>
+        </svg>
+        <svg class="sketch-icon s-icon-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3l4 8 5-5 5 15H2L8 3z"></path>
+        </svg>
+        <svg class="sketch-icon s-icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5.5" cy="17.5" r="3.5"></circle>
+          <circle cx="18.5" cy="17.5" r="3.5"></circle>
+          <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+        </svg>
+        <svg class="sketch-icon s-icon-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        <svg class="sketch-icon s-icon-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.3 2.6c-.2.4.1 1 .6 1.1l7.6 2.2-3.3 3.3-3.6-.9c-.4-.1-.8.2-1 .6l-1.2 2.4c-.2.4.1.9.5 1l5.5 1.4 1.4 5.5c.1.4.6.7 1 .5l2.4-1.2c.4-.2.7-.6.6-1l-.9-3.6 3.3-3.3 2.2 7.6c.1.5.7.8 1.1.6l2.6-1.3c.5-.2.8-.6.7-1.1z">
+          </path>
+        </svg>
+        <svg class="sketch-icon s-icon-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <svg class="sketch-icon s-icon-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
+          </path>
+          <circle cx="7" cy="17" r="2"></circle>
+          <circle cx="17" cy="17" r="2"></circle>
+        </svg>
+        <svg class="sketch-icon s-icon-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <svg class="sketch-icon s-icon-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="split-view-container">
+          <!-- Left: Car Cards -->
+          <div class="left-column">
+            <p id="result-count"></p>
+            <div class="fleet-grid" id="cars-grid">
+              <!-- Cars are injected here by JS -->
+              <div class="loading-state" id="loading-state">
+                <div class="spinner"></div>
+                <p>Loading available cars…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Map -->
+          <div class="right-column">
+            <div class="map-wrapper" style="position:relative;height:100%;">
+              <div id="listing-map"></div>
+              <div class="map-status-badge">
+                <span class="pulse-dot"></span>
+                <span id="active-count">Loading vehicles…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Location Picker Modal -->
+  <div id="location-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title">Select Location</h2>
+        <button type="button" class="close-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-sidebar">
+          <div class="search-wrapper">
+            <input type="text" id="modal-search" class="modal-search-input" placeholder="Search for a location...">
+            <button type="button" class="search-icon-btn" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="history-section">
+            <h3 class="history-title">Recent Locations</h3>
+            <div id="location-history" class="history-list"></div>
+          </div>
+        </div>
+        <div class="map-container-wrapper">
+          <div id="map-element"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-dark close-modal">Cancel</button>
+        <button type="button" id="confirm-location" class="btn btn-primary location-confirm-btn">Confirm
+          Location</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="dashboard.html" class="logo logo-light">
+            <img src="Gemini_Generated_Image_turj6uturj6uturj (1).png" alt="Ama Tripkart Logo" class="footer-logo-img">
+          </a>
+          <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated
+            vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road
+            trip is nothing short of extraordinary.</p>
+        </div>
+        <div class="footer-links link-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="profile-settings.html">Account Settings</a></li>
+            <li><a href="order.html">My Bookings</a></li>
+            <li><a href="cars-dashboard.html">Explore Cars</a></li>
+            <li><a href="#">Payment Methods</a></li>
+          </ul>
+        </div>
+        <div class="footer-links link-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="dashboard.html">Home</a></li>
+            <li><a href="about-dashboard.html">About Us</a></li>
+            <li><a href="cars-dashboard.html">Our Fleet</a></li>
+            <li><a href="help-dashboard.html">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p class="footer-desc" style="margin-top:0;margin-bottom:20px;font-size:0.9rem;">Subscribe to our newsletter
+            for exclusive deals and updates.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email address..." required>
+            <button type="submit" class="newsletter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Ama Tripkart Rentals. All rights reserved.</p>
+        <div class="bottom-links">
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Legal Notice</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24">
+              <path
+                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+              </path>
+            </svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    /* ============================================================
+       CONFIGURATION
+    ============================================================ */
+    const API = 'http://localhost:5000/api';
+
+    // Get logged-in user id (stored at login time, e.g. localStorage.setItem('user_id', ...))
+    const USER_ID = localStorage.getItem('user_id') || 'guest';
+
+    /* ============================================================
+       TOAST HELPER
+    ============================================================ */
+    function showToast(msg, type = 'info', duration = 3500) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `show ${type}`;
+      setTimeout(() => { t.className = ''; }, duration);
+    }
+
+    /* ============================================================
+       RENDER CARS
+    ============================================================ */
+    function renderCars(cars) {
+      const grid = document.getElementById('cars-grid');
+      const count = document.getElementById('result-count');
+
+      // Clear previous content
+      grid.innerHTML = '';
+
+      if (!cars || cars.length === 0) {
+        grid.innerHTML = `
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <p>No cars available for this location.<br>Try a different pickup area or search all cars.</p>
+                    </div>`;
+        count.style.display = 'none';
+        document.getElementById('active-count').textContent = '0 vehicles active';
+        return;
+      }
+
+      count.textContent = `${cars.length} car${cars.length !== 1 ? 's' : ''} available`;
+      count.style.display = 'block';
+      document.getElementById('active-count').textContent = `Live: ${cars.length} vehicle${cars.length !== 1 ? 's' : ''} active`;
+
+      cars.forEach((car, index) => {
+        const isFirst = index === 0;
+        const priceNum = parseInt(car.price_per_day) || 0;
+        const card = document.createElement('div');
+        card.className = 'car-card';
+        card.innerHTML = `
+                    <div class="car-img-wrapper">
+                        ${isFirst ? '<span class="car-badge">Available</span>' : ''}
+                        <img src="${car.image || 'https://via.placeholder.com/600x400?text=No+Image'}"
+                             alt="${car.make} ${car.model}"
+                             onerror="this.src='https://via.placeholder.com/600x400?text=${encodeURIComponent(car.make + ' ' + car.model)}'">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-title">${car.make} ${car.model} (${car.year})</h3>
+                        <p class="car-location">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            ${car.location}
+                        </p>
+                        <p class="car-subtitle">${car.type} • ${car.transmission} • ${car.capacity} Seats</p>
+                        <div class="car-chips">
+                            <span class="chip">${car.fuel_type}</span>
+                            <span class="chip dark">${car.transmission}</span>
+                            <span class="chip dark">${car.capacity} Seats</span>
+                        </div>
+                        <ul class="car-stats-list">
+                            <li>Owner: ${car.owner_name}</li>
+                            <li>Contact: ${car.phone}</li>
+                            <li>License: ${car.license_plate}</li>
+                        </ul>
+                        <div class="car-price-row">
+                            <p class="car-price">₹${priceNum.toLocaleString('en-IN')}<span class="car-price-span">/day</span></p>
+                            <button class="btn btn-primary btn-booking"
+                                    id="book-btn-${car._id}"
+                                    onclick="bookCar('${car._id}', '${car.make} ${car.model}', this)">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       LOAD ALL CARS (on page load)
+    ============================================================ */
+    async function loadAllCars() {
+      try {
+        const res = await fetch(`${API}/cars`);
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
+        const cars = await res.json();
+        renderCars(cars);
+      } catch (err) {
+        console.error('loadAllCars error:', err);
+        document.getElementById('cars-grid').innerHTML = `
+                    <div class="empty-state">
+                        <p>⚠️ Could not connect to the server.<br>Make sure Flask is running on port 5000.</p>
+                    </div>`;
+        document.getElementById('active-count').textContent = 'Server offline';
+      }
+    }
+
+    /* ============================================================
+       SEARCH CARS
+    ============================================================ */
+    async function searchCars() {
+      const pickup = document.getElementById('pickup-input-cars').value.trim();
+      const dropoff = document.getElementById('dropoff-input-cars').value.trim();
+      const tripType = document.getElementById('trip-type-cars').value;
+      const members = document.getElementById('members-cars').value;
+      const date = document.getElementById('pickup-date-cars').value;
+      const time = document.getElementById('pickup-time-cars').value;
+
+      if (!pickup) {
+        showToast('Please enter a pick up location', 'error');
+        document.getElementById('pickup-input-cars').focus();
+        return;
+      }
+
+      // Store search params for use in booking
+      window._searchParams = { pickup, dropoff, tripType, members, date, time };
+
+      // Show loading
+      document.getElementById('cars-grid').innerHTML = `
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Searching cars near <strong>${pickup}</strong>…</p>
+                </div>`;
+      document.getElementById('result-count').style.display = 'none';
+
+      try {
+        const res = await fetch(`${API}/cars/search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pickup_location: pickup })
+        });
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
+        const cars = await res.json();
+        renderCars(cars);
+
+        if (cars.length === 0) {
+          showToast('No cars found for that location — showing all available', 'info');
+        } else {
+          showToast(`${cars.length} car${cars.length !== 1 ? 's' : ''} found near ${pickup}`, 'success');
+        }
+      } catch (err) {
+        console.error('searchCars error:', err);
+        showToast('Could not reach server. Is Flask running on port 5000?', 'error');
+      }
+    }
+
+    /* ============================================================
+       BOOK A CAR
+    ============================================================ */
+    async function bookCar(carId, carName, btn) {
+      const params = window._searchParams || {};
+
+      const pickup = params.pickup || document.getElementById('pickup-input-cars').value.trim();
+      const dropoff = params.dropoff || document.getElementById('dropoff-input-cars').value.trim();
+      const tripType = params.tripType || document.getElementById('trip-type-cars').value;
+      const members = params.members || document.getElementById('members-cars').value;
+      const date = params.date || document.getElementById('pickup-date-cars').value;
+      const time = params.time || document.getElementById('pickup-time-cars').value;
+
+      // Validation
+      if (!pickup) {
+        showToast('Please enter a pick up location first', 'error');
+        document.getElementById('pickup-input-cars').focus();
+        return;
+      }
+      if (!dropoff) {
+        showToast('Please enter a drop off location', 'error');
+        document.getElementById('dropoff-input-cars').focus();
+        return;
+      }
+      if (!date) {
+        showToast('Please select a pick up date', 'error');
+        document.getElementById('pickup-date-cars').focus();
+        return;
+      }
+      if (!time) {
+        showToast('Please select a pick up time', 'error');
+        document.getElementById('pickup-time-cars').focus();
+        return;
+      }
+
+      // Show loading state on button
+      btn.classList.add('loading');
+      btn.textContent = 'Booking…';
+
+      try {
+        const res = await fetch(`${API}/bookings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            car_id: carId,
+            pickup_location: pickup,
+            dropoff_location: dropoff,
+            trip_type: tripType,
+            members: members,
+            pickup_date: date,
+            pickup_time: time,
+            user_id: USER_ID
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          // Success — disable button permanently and show confirmation
+          btn.classList.remove('loading');
+          btn.textContent = '✓ Booked';
+          btn.disabled = true;
+          btn.style.background = '#6b7280';
+          btn.style.cursor = 'default';
+
+          showToast(`✅ ${carName} booked! ID: ${data.booking_id.slice(-6).toUpperCase()}`, 'success', 5000);
+
+          // Save booking_id for order page
+          const bookings = JSON.parse(localStorage.getItem('my_bookings') || '[]');
+          bookings.push({ booking_id: data.booking_id, car: carName, pickup, dropoff, date, time });
+          localStorage.setItem('my_bookings', JSON.stringify(bookings));
+
+        } else {
+          // API returned an error
+          btn.classList.remove('loading');
+          btn.textContent = 'Book Now';
+          showToast(data.message || 'Booking failed. Please try again.', 'error');
+        }
+
+      } catch (err) {
+        console.error('bookCar error:', err);
+        btn.classList.remove('loading');
+        btn.textContent = 'Book Now';
+        showToast('Could not reach server. Is Flask running?', 'error');
+      }
+    }
+
+    /* ============================================================
+       WIRE UP SEARCH BUTTON
+    ============================================================ */
+    document.getElementById('search-btn-cars').addEventListener('click', searchCars);
+
+    // Also allow Enter key in location inputs
+    ['pickup-input-cars', 'dropoff-input-cars'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') searchCars();
+      });
+    });
+
+    /* ============================================================
+       INIT — Load cars on page load
+    ============================================================ */
+    loadAllCars();
+  </script>
+</body>
+
+</html>

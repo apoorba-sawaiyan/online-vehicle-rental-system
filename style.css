@@ -157,7 +157,7 @@ img {
 
 .logo-img,
 .logo img {
-    height: 55px !important;
+    height: 120px !important;
     /* Perfect brand size */
     object-fit: contain;
 }
@@ -684,7 +684,8 @@ main {
 }
 
 .booking-filter-grid .submit-btn {
-    height: 45px; /* Matches input height */
+    height: 45px;
+    /* Matches input height */
     margin-top: 0;
     font-size: 1rem;
     font-weight: 600;
@@ -1409,6 +1410,8 @@ main {
 
 
 /* Footer Modernization */
+
+
 .footer {
     background-color: #0f172a;
     /* Deeper, more modern slate dark */
@@ -1457,15 +1460,62 @@ main {
     flex-direction: column;
 }
 
-.footer-logo-img {
+/*.footer-brand .footer-logo-img {
     filter: brightness(0) invert(1);
-    height: 55px;
+    width: 150px !important;
+    height: auto !important;
     /* Slightly larger for brand presence */
-    margin-bottom: 25px;
+/*  margin-bottom: 25px;
     transition: transform 0.3s ease;
 }
 
-.footer-logo-img:hover {
+/* Align the footer columns correctly */
+.footer-top {
+    /* display: flex !important;
+    align-items: flex-start !important;
+    /* Keeps "Quick Links", "Company", etc. level */
+    /*justify-content: space-between !important;
+    gap: 40px;
+}*/
+
+    /* Control the Brand Column (Logo + Text) */
+    /*.footer-brand {
+    flex: 1 !important;
+    max-width: 300px !important;
+    /* Prevents the text from stretching too wide */
+    /*  display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    /* Aligns text to the left side of the logo */
+    /*}
+
+/* Perfect the Footer Logo Size & Position */
+    /*.footer-logo-img {
+    height: 80px !important;
+    /* Slightly smaller for better balance */
+    /*  width: auto !important;
+    margin-bottom: 20px !important;
+    margin-left: -10px;
+    /* Adjust this if the logo has internal white space */
+}
+
+/*.footer-bottom {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-top: 30px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    margin-top: 50px !important;
+}
+
+/* Keep the description text neat */
+.footer-desc {
+    text-align: left !important;
+    line-height: 1.6 !important;
+    font-size: 0.9rem !important;
+}
+
+*/ .footer-logo-img:hover {
     transform: scale(1.05);
 }
 

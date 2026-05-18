@@ -2,22 +2,22 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Orders - Ama Tripkart</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Bookings - Ama Tripkart</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
     <style>
         body {
             font-family: 'Outfit', sans-serif;
         }
 
+        /* ── Page Section ── */
         .order-section {
-            padding: 120px 0 60px;
-            /* Account for fixed header */
+            padding: 120px 0 80px;
             min-height: calc(100vh - 300px);
             background-color: var(--color-gray-light);
         }
@@ -29,6 +29,7 @@
 
         .order-header h1 {
             font-size: 2.5rem;
+            font-weight: 700;
             color: var(--color-dark);
             margin-bottom: 10px;
         }
@@ -38,22 +39,26 @@
             font-size: 1.1rem;
         }
 
+        /* ── Tabs ── */
         .order-tabs {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 12px;
             margin-bottom: 40px;
+            flex-wrap: wrap;
         }
 
         .order-tab {
-            padding: 10px 30px;
+            padding: 10px 28px;
             border-radius: 30px;
             font-weight: 500;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
             background-color: var(--color-white);
             color: var(--color-text-muted);
             border: 1px solid var(--color-border);
+            font-family: 'Outfit', sans-serif;
         }
 
         .order-tab.active {
@@ -63,59 +68,122 @@
         }
 
         .order-tab:hover:not(.active) {
-            background-color: var(--color-gray-light);
+            background-color: var(--color-secondary);
         }
 
-        /* Order Cards Layout */
+        /* ── Stats Bar ── */
+        .stats-bar {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill span.dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-confirmed {
+            background: #10b981;
+        }
+
+        .dot-cancelled {
+            background: #e74c3c;
+        }
+
+        .dot-total {
+            background: #3b82f6;
+        }
+
+        /* ── Booking Cards Grid ── */
         .orders-grid {
             display: flex;
             flex-direction: column;
             gap: 20px;
-            max-width: 800px;
+            max-width: 860px;
             margin: 0 auto;
         }
 
+        /* ── Individual Booking Card ── */
         .order-card {
             background: var(--color-white);
             border-radius: var(--border-radius-lg);
-            padding: 25px;
+            padding: 24px;
             display: flex;
-            gap: 25px;
+            gap: 22px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             border: 1px solid var(--color-border);
-            align-items: center;
-            transition: transform 0.2s ease;
+            align-items: flex-start;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
         }
 
         .order-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            /* Lift effect on hover */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
         }
 
+        .order-card.cancelled-card {
+            opacity: 0.75;
+            border-color: #fecaca;
+            background: #fff9f9;
+        }
+
+        /* ── Car Image ── */
         .order-img {
-            width: 140px;
-            height: 100px;
-            background: #f8f9fa;
-            border-radius: 8px;
+            width: 130px;
+            height: 95px;
+            background: var(--color-gray-light);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
         }
 
         .order-img img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
+        .order-img .no-img {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #9ca3af;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* ── Card Details ── */
         .order-details {
             flex: 1;
+            min-width: 0;
         }
 
         .order-title {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 600;
             color: var(--color-dark);
             margin-bottom: 4px;
@@ -123,98 +191,360 @@
 
         .order-meta {
             color: var(--color-text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .order-meta span {
+            margin-right: 12px;
+        }
+
+        .order-route {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .route-arrow {
+            color: var(--color-primary);
+            font-size: 1rem;
         }
 
         .order-dates {
             display: flex;
-            gap: 20px;
-            font-size: 0.9rem;
+            gap: 16px;
+            font-size: 0.85rem;
             background: var(--color-gray-light);
-            padding: 10px 15px;
-            border-radius: 6px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            flex-wrap: wrap;
         }
 
         .order-date-col {
             display: flex;
             flex-direction: column;
+            gap: 2px;
         }
 
         .order-date-col strong {
             color: var(--color-dark);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
+        .order-date-col span {
+            color: var(--color-text-muted);
+        }
+
+        /* ── Status Block ── */
         .order-status-block {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 15px;
-            min-width: 130px;
+            gap: 12px;
+            min-width: 140px;
+            flex-shrink: 0;
         }
 
+        /* ── Status Badge ── */
         .status-badge {
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
 
-        .status-active {
-            background-color: #e6f4ea;
-            color: #1e8e3e;
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .status-completed {
-            background-color: #f1f3f4;
+            background: #f1f3f4;
             color: #5f6368;
         }
 
+        /* ── Price ── */
         .order-price {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--color-dark);
         }
 
-        /* Empty State */
-        .empty-orders {
+        .order-price span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        /* ── Cancel Button ── */
+        .cancel-btn {
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1.5px solid #e74c3c;
+            color: #e74c3c;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .cancel-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .cancel-btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* ── Availability Badge on card ── */
+        .avail-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .avail-booked {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .avail-available {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .avail-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ── Empty State ── */
+        .empty-state {
             text-align: center;
-            padding: 60px 20px;
+            padding: 70px 20px;
             background: var(--color-white);
             border-radius: var(--border-radius-lg);
             border: 1px dashed var(--color-border);
-            max-width: 800px;
+            max-width: 860px;
             margin: 0 auto;
-            display: none;
-            /* Hidden by default */
         }
 
-        .empty-orders h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+        .empty-state svg {
+            margin: 0 auto 20px;
+            opacity: 0.35;
+        }
+
+        .empty-state h3 {
+            font-size: 1.4rem;
             color: var(--color-dark);
+            margin-bottom: 8px;
         }
 
-        .empty-orders p {
+        .empty-state p {
             color: var(--color-text-muted);
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
-        @media (max-width: 768px) {
+        /* ── Loading State ── */
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-text-muted);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Not Logged In ── */
+        .login-prompt {
+            text-align: center;
+            padding: 70px 20px;
+            background: var(--color-white);
+            border-radius: var(--border-radius-lg);
+            max-width: 860px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .login-prompt h3 {
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .login-prompt p {
+            color: var(--color-text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* ── Toast ── */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: white;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            max-width: 320px;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #toast.success {
+            background: #1e9d92;
+        }
+
+        #toast.error {
+            background: #e74c3c;
+        }
+
+        #toast.info {
+            background: #3b82f6;
+        }
+
+        /* ── Confirm Modal ── */
+        #confirm-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            backdrop-filter: blur(4px);
+        }
+
+        #confirm-modal.show {
+            display: flex;
+        }
+
+        .confirm-box {
+            background: white;
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .confirm-box h3 {
+            font-size: 1.3rem;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .confirm-box p {
+            color: var(--color-text-muted);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-actions button {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-confirm-yes {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-confirm-yes:hover {
+            background: #c0392b;
+        }
+
+        .btn-confirm-no {
+            background: var(--color-gray-light);
+            color: var(--color-dark);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-confirm-no:hover {
+            background: #e5e7eb;
+        }
+
+        @media (max-width: 640px) {
             .order-card {
                 flex-direction: column;
-                align-items: flex-start;
+            }
+
+            .order-img {
+                width: 100%;
+                height: 160px;
             }
 
             .order-status-block {
                 align-items: flex-start;
-                width: 100%;
                 flex-direction: row;
-                justify-content: space-between;
-                margin-top: 10px;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+
+            .avail-badge {
+                top: 12px;
+                right: 12px;
             }
         }
     </style>
@@ -222,151 +552,83 @@
 
 <body>
 
-    <!-- Header Section -->
-    <header class="header" style="background-color: var(--color-white); box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Confirm Cancel Modal -->
+    <div id="confirm-modal">
+        <div class="confirm-box">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 16px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <h3>Cancel This Booking?</h3>
+            <p>The car will be made available again for others to book. This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn-confirm-no" onclick="closeConfirm()">Keep Booking</button>
+                <button class="btn-confirm-yes" id="confirm-yes-btn" onclick="confirmCancel()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" style="background-color:var(--color-white);box-shadow:0 2px 10px rgba(0,0,0,0.05);">
         <div class="container header-container">
-            <a href="dashboard.html" class="logo">
-                <img src="Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" id="logo-img">
+            <a class="logo" href="index.html">
+                <img alt="Ama Tripkart Logo" id="logo-img" src="Ama_TripKart_logo_modified.png"
+                    onerror="this.src='Logo_gemini-removebg-preview.png'" />
             </a>
             <div class="menu-toggle" id="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
             <nav class="navbar">
                 <ul class="nav-links">
-                    <li><a href="dashboard.html">Home</a></li>
-                    <li><a href="cars-dashboard.html">Ride</a></li>
-                    <li><a href="about-dashboard.html">About Us</a></li>
-                    <li><a href="help-dashboard.html">Help</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars-index.html">Ride</a></li>
+                    <li><a href="about-index.html">About Us</a></li>
+                    <li><a href="help-index.html">Help</a></li>
                 </ul>
             </nav>
-            <div class="header-action" style="display: flex; align-items: center; gap: 15px;">
-                <div class="account-dropdown">
-                    <button class="btn btn-dark account-btn">
-                        Account
-                    </button>
-                    <div class="dropdown-menu">
-                        <a href="profile-settings.html">Profile Settings</a>
-                        <a href="order.html">My Bookings</a>
-                        <div class="dropdown-divider"></div>
-                        <a href="index.html" class="logout-link">Sign Out</a>
-                    </div>
-                </div>
+            <div class="header-action" style="display:flex;align-items:center;gap:15px;">
+                <!-- filled by script.js updateAuthUI() -->
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main -->
     <main>
         <section class="order-section">
             <div class="container">
+
                 <div class="order-header">
-                    <h1>My Orders</h1>
-                    <p>Track your current rides and review past rentals.</p>
+                    <h1>My Bookings</h1>
+                    <p>Track your rides, view history and manage your reservations.</p>
                 </div>
 
+                <!-- Stats Bar -->
+                <div class="stats-bar" id="stats-bar" style="display:none;">
+                    <div class="stat-pill"><span class="dot dot-total"></span> <span id="stat-total">0</span> Total
+                    </div>
+                    <div class="stat-pill"><span class="dot dot-confirmed"></span> <span id="stat-confirmed">0</span>
+                        Confirmed</div>
+                    <div class="stat-pill"><span class="dot dot-cancelled"></span> <span id="stat-cancelled">0</span>
+                        Cancelled</div>
+                </div>
+
+                <!-- Tabs -->
                 <div class="order-tabs">
-                    <button class="order-tab active" onclick="switchTab('active')">Active Rentals</button>
-                    <button class="order-tab" onclick="switchTab('past')">Past Rentals</button>
+                    <button class="order-tab active" onclick="switchTab('all', this)">All Bookings</button>
+                    <button class="order-tab" onclick="switchTab('confirmed', this)">Active</button>
+                    <button class="order-tab" onclick="switchTab('cancelled', this)">Cancelled</button>
                 </div>
 
-                <!-- Active Orders View -->
-                <div id="active-orders" class="orders-grid">
-                    <div class="order-card">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Range Rover">
-                        </div>
-                        <div class="order-details">
-                            <h3 class="order-title">Range Rover Sport</h3>
-                            <p class="order-meta">Booking ID: #SUV-8924 • Luxury SUV</p>
-
-                            <div class="order-dates">
-                                <div class="order-date-col">
-                                    <strong>Pick-up</strong>
-                                    <span>Oct 24, 2023 - 10:00 AM</span>
-                                    <span>JFK Airport</span>
-                                </div>
-                                <div class="order-date-col"
-                                    style="border-left: 1px solid var(--color-border); padding-left: 20px;">
-                                    <strong>Drop-off</strong>
-                                    <span>Oct 31, 2023 - 10:00 AM</span>
-                                    <span>JFK Airport</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="order-status-block">
-                            <span class="status-badge status-active">Currently Rented</span>
-                            <div class="order-price">$1260.00</div>
-                            <button class="btn btn-primary"
-                                style="padding: 6px 15px; font-size: 0.85rem; border: 1px solid var(--color-border); background: transparent; border-radius: 4px; cursor: pointer;">Manage</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Past Orders View (Hidden by default) -->
-                <div id="past-orders" class="orders-grid" style="display: none;">
-                    <div class="order-card">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1620891515286-6ea4fa5e2af9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Cadillac">
-                        </div>
-                        <div class="order-details">
-                            <h3 class="order-title">Cadillac Escalade</h3>
-                            <p class="order-meta">Booking ID: #SUV-5122 • Premium SUV</p>
-
-                            <div class="order-dates">
-                                <div class="order-date-col">
-                                    <strong>Pick-up</strong>
-                                    <span>Aug 12, 2023 - 09:00 AM</span>
-                                    <span>Miami Downtown</span>
-                                </div>
-                                <div class="order-date-col"
-                                    style="border-left: 1px solid var(--color-border); padding-left: 20px;">
-                                    <strong>Drop-off</strong>
-                                    <span>Aug 15, 2023 - 05:00 PM</span>
-                                    <span>Miami Airport</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="order-status-block">
-                            <span class="status-badge status-completed">Completed</span>
-                            <div class="order-price">$630.00</div>
-                            <button class="btn btn-primary"
-                                style="padding: 6px 15px; font-size: 0.85rem; border-radius: 4px;">Book Again</button>
-                        </div>
-                    </div>
-
-                    <div class="order-card">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                                alt="Jeep">
-                        </div>
-                        <div class="order-details">
-                            <h3 class="order-title">Jeep Grand Cherokee</h3>
-                            <p class="order-meta">Booking ID: #SUV-3199 • Midsize SUV</p>
-
-                            <div class="order-dates">
-                                <div class="order-date-col">
-                                    <strong>Pick-up</strong>
-                                    <span>May 03, 2023 - 11:00 AM</span>
-                                    <span>Denver Central</span>
-                                </div>
-                                <div class="order-date-col"
-                                    style="border-left: 1px solid var(--color-border); padding-left: 20px;">
-                                    <strong>Drop-off</strong>
-                                    <span>May 10, 2023 - 11:00 AM</span>
-                                    <span>Denver Central</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="order-status-block">
-                            <span class="status-badge status-completed">Completed</span>
-                            <div class="order-price">$1120.00</div>
-                            <button class="btn btn-primary"
-                                style="padding: 6px 15px; font-size: 0.85rem; border-radius: 4px;">Book Again</button>
-                        </div>
+                <!-- Bookings Container -->
+                <div id="bookings-container">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading your bookings…</p>
                     </div>
                 </div>
 
@@ -379,108 +641,324 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo logo-light">
-                        <img src="Logo_gemini-removebg-preview.png" alt="Ama Tripkart Logo" class="footer-logo-img">
+                    <a class="logo logo-light" href="index.html">
+                        <img alt="Ama Tripkart Logo" class="footer-logo-img" src="Ama_TripKart_logo_modified.png"
+                            onerror="this.src='Logo_gemini-removebg-preview.png'" />
                     </a>
-                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated vehicle fleet. Designed for those who demand excellence, we ensure your next vacation or road trip is nothing short of extraordinary.</p>
+                    <p class="footer-desc">Experience the ultimate adventure and comfort with our premium curated
+                        vehicle fleet.</p>
                 </div>
-
                 <div class="footer-links link-col">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="profile-settings.html">Account Settings</a></li>
                         <li><a href="order.html">My Bookings</a></li>
-                        <li><a href="cars-dashboard.html">Explore SUVs</a></li>
-                        <li><a href="#">Payment Methods</a></li>
+                        <li><a href="cars-index.html">Explore Cars</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-links link-col">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="dashboard.html">Home</a></li>
-                        <li><a href="about-dashboard.html">About Us</a></li>
-                        <li><a href="cars-dashboard.html">Our Fleet</a></li>
-                        <li><a href="help-dashboard.html">Help Center</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about-index.html">About Us</a></li>
+                        <li><a href="help-index.html">Help Center</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-newsletter">
                     <h4>Stay Updated</h4>
-                    <p class="footer-desc" style="margin-top: 0; margin-bottom: 20px; font-size: 0.9rem;">Subscribe to
-                        our newsletter for exclusive deals and updates.</p>
+                    <p class="footer-desc" style="margin-top:0;margin-bottom:20px;font-size:0.9rem;">Subscribe for
+                        exclusive deals and updates.</p>
                     <form class="newsletter-form">
-                        <input type="email" placeholder="Enter your email address..." required>
-                        <button type="submit" class="newsletter-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <input placeholder="Enter your email address..." required type="email" />
+                        <button class="newsletter-btn" type="submit">
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <line x1="5" x2="19" y1="12" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </button>
                     </form>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <p class="copyright">© 2026 Ama Tripkart Rentals. All rights reserved.</p>
                 <div class="bottom-links">
                     <a href="#">Terms of Service</a>
                     <a href="#">Privacy Policy</a>
                     <a href="#">Legal Notice</a>
-                    <a href="#">Accessibility</a>
                 </div>
                 <div class="footer-social">
-                    <a href="#" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24">
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24">
                             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                    </a>
-                    <a href="#" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24">
+                        </svg></a>
+                    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24">
                             <path
                                 d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
                             </path>
-                        </svg>
-                    </a>
-                    <a href="#" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24">
+                        </svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg>
-                    </a>
-                    <a href="#" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24">
+                        </svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
                             </path>
                             <rect x="2" y="9" width="4" height="12"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
-                        </svg>
-                    </a>
+                        </svg></a>
                 </div>
             </div>
         </div>
     </footer>
 
+    <script src="script.js"></script>
     <script>
-        function switchTab(tabId) {
-            // Update Tab Buttons
-            document.querySelectorAll('.order-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            event.target.classList.add('active');
+        const API = 'http://localhost:5000/api';
+        const USER_ID = localStorage.getItem('user_id');
 
-            // Update Content Views
-            document.getElementById('active-orders').style.display = 'none';
-            document.getElementById('past-orders').style.display = 'none';
+        let allBookings = [];
+        let currentFilter = 'all';
+        let pendingCancelId = null;
+        let pendingCancelBtn = null;
 
-            if (tabId === 'active') {
-                document.getElementById('active-orders').style.display = 'flex';
-            } else {
-                document.getElementById('past-orders').style.display = 'flex';
+        /* ── Toast ── */
+        function showToast(msg, type = 'info', duration = 3500) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `show ${type}`;
+            setTimeout(() => { t.className = ''; }, duration);
+        }
+
+        /* ── Tab Switching ── */
+        function switchTab(filter, btn) {
+            document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filter;
+            renderBookings();
+        }
+
+        /* ── Format Date ── */
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            const d = new Date(dateStr);
+            if (isNaN(d)) return dateStr;
+            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        /* ── Availability Label ── */
+        function availLabel(status) {
+            if (status === 'confirmed') return { cls: 'avail-booked', text: '🚗 Booked' };
+            if (status === 'cancelled') return { cls: 'avail-available', text: '✅ Available' };
+            return { cls: 'avail-available', text: '✅ Available' };
+        }
+
+        /* ── Render Bookings ── */
+        function renderBookings() {
+            const container = document.getElementById('bookings-container');
+            const filtered = currentFilter === 'all'
+                ? allBookings
+                : allBookings.filter(b => b.status === currentFilter);
+
+            if (filtered.length === 0) {
+                const msg = currentFilter === 'cancelled'
+                    ? "You haven't cancelled any bookings."
+                    : currentFilter === 'confirmed'
+                        ? "You have no active bookings."
+                        : "You haven't made any bookings yet.";
+
+                container.innerHTML = `
+            <div class="empty-state">
+                <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <h3>No Bookings Found</h3>
+                <p>${msg}</p>
+                <a href="cars-index.html" class="btn btn-primary">Browse Cars</a>
+            </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => {
+                const avail = availLabel(b.status);
+                const isCancelled = b.status === 'cancelled';
+                const price = b.price_per_day ? `₹${parseInt(b.price_per_day).toLocaleString('en-IN')}<span>/day</span>` : '—';
+                const refCode = b._id ? b._id.slice(-6).toUpperCase() : '—';
+
+                const imgHtml = b.car_image
+                    ? `<img src="${b.car_image}" alt="${b.car_make} ${b.car_model}"
+                    onerror="this.parentElement.innerHTML='<div class=\\'no-img\\'><svg width=\\'32\\' height=\\'32\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><path d=\\'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\\'/><circle cx=\\'7\\' cy=\\'17\\' r=\\'2\\'/><circle cx=\\'17\\' cy=\\'17\\' r=\\'2\\'/></svg><span>No Image</span></div>'"/>`
+                    : `<div class="no-img">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                    </svg>
+                    <span>No Image</span>
+                </div>`;
+
+                return `
+        <div class="order-card ${isCancelled ? 'cancelled-card' : ''}" id="card-${b._id}">
+
+            <!-- Vehicle availability badge -->
+            <span class="avail-badge ${avail.cls}">${avail.text}</span>
+
+            <!-- Car Image -->
+            <div class="order-img">${imgHtml}</div>
+
+            <!-- Details -->
+            <div class="order-details">
+                <h3 class="order-title">${b.car_make || '—'} ${b.car_model || ''}</h3>
+                <p class="order-meta">
+                    <span>🪪 ${b.car_license_plate || '—'}</span>
+                    <span>🔖 Ref: ${refCode}</span>
+                    <span>👥 ${b.members || '—'} member(s)</span>
+                </p>
+
+                <!-- Route -->
+                <div class="order-route">
+                    <span>📍 ${b.pickup_location || '—'}</span>
+                    <span class="route-arrow">→</span>
+                    <span>📍 ${b.dropoff_location || '—'}</span>
+                </div>
+
+                <!-- Dates -->
+                <div class="order-dates">
+                    <div class="order-date-col">
+                        <strong>Pick Up</strong>
+                        <span>${formatDate(b.pickup_date)}</span>
+                        <span>${b.pickup_time || '—'}</span>
+                    </div>
+                    <div class="order-date-col" style="border-left:1px solid var(--color-border);padding-left:16px;">
+                        <strong>Trip Type</strong>
+                        <span>${b.trip_type || 'One Way'}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status + Price + Cancel -->
+            <div class="order-status-block">
+                <span class="status-badge status-${b.status}">${b.status.toUpperCase()}</span>
+                <div class="order-price">${price}</div>
+                ${!isCancelled ? `
+                <button class="cancel-btn" id="cancel-btn-${b._id}"
+                        onclick="askCancel('${b._id}', this)">
+                    Cancel Ride
+                </button>` : `<span style="font-size:0.8rem;color:#9ca3af;">Booking cancelled</span>`}
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        /* ── Ask Cancel (open modal) ── */
+        function askCancel(bookingId, btn) {
+            pendingCancelId = bookingId;
+            pendingCancelBtn = btn;
+            document.getElementById('confirm-modal').classList.add('show');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirm-modal').classList.remove('show');
+            pendingCancelId = null;
+            pendingCancelBtn = null;
+        }
+
+        /* ── Confirm Cancel ── */
+        async function confirmCancel() {
+            if (!pendingCancelId) return;
+
+            const btn = pendingCancelBtn;
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.textContent = 'Cancelling…';
+            yesBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${API}/bookings/cancel`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ booking_id: pendingCancelId, user_id: USER_ID })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Update local data
+                    const booking = allBookings.find(b => b._id === pendingCancelId);
+                    if (booking) booking.status = 'cancelled';
+
+                    showToast('✅ Booking cancelled — car is now available again', 'success', 4000);
+                    updateStats();
+                    renderBookings();
+                } else {
+                    showToast(data.message || 'Could not cancel booking', 'error');
+                }
+            } catch (err) {
+                showToast('Could not connect to server. Is Flask running?', 'error');
+            } finally {
+                yesBtn.textContent = 'Yes, Cancel';
+                yesBtn.disabled = false;
+                closeConfirm();
             }
         }
+
+        /* ── Update Stats Bar ── */
+        function updateStats() {
+            const total = allBookings.length;
+            const confirmed = allBookings.filter(b => b.status === 'confirmed').length;
+            const cancelled = allBookings.filter(b => b.status === 'cancelled').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-confirmed').textContent = confirmed;
+            document.getElementById('stat-cancelled').textContent = cancelled;
+            document.getElementById('stats-bar').style.display = total > 0 ? 'flex' : 'none';
+        }
+
+        /* ── Load Bookings ── */
+        async function loadBookings() {
+            const container = document.getElementById('bookings-container');
+
+            if (!USER_ID) {
+                container.innerHTML = `
+            <div class="login-prompt">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;opacity:0.4;">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <h3>Please Log In</h3>
+                <p>You need to be logged in to view your bookings.</p>
+                <a href="login.html" class="btn btn-primary">Login / Sign Up</a>
+            </div>`;
+                return;
+            }
+
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 6000);
+                const res = await fetch(`${API}/bookings?user_id=${USER_ID}`, { signal: controller.signal });
+                clearTimeout(timeout);
+
+                if (!res.ok) throw new Error(`Server error ${res.status}`);
+                allBookings = await res.json();
+
+                updateStats();
+                renderBookings();
+
+            } catch (err) {
+                const msg = err.name === 'AbortError'
+                    ? '⏱️ Server took too long. Make sure Flask is running on port 5000.'
+                    : '⚠️ Could not connect to server. Make sure Flask is running on port 5000.';
+
+                container.innerHTML = `
+            <div class="empty-state">
+                <p>${msg}</p>
+                <button onclick="loadBookings()" class="btn btn-primary" style="margin-top:16px;">Try Again</button>
+            </div>`;
+            }
+        }
+
+        /* ── Init ── */
+        loadBookings();
     </script>
 </body>
 
